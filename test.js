@@ -32,4 +32,10 @@ f=L.fdNew();L.fdApply(f,{d:-2.5},'2026-01-01');chk('missed sessions lower both l
 f=L.fdNew();f.o2top=70;L.fdFinish(f,{today:'2026-01-01',table:'o2',success:true});L.fdFinish(f,{today:'2026-01-02',table:'o2',success:true});chk('two o2 successes raise the top, co2 untouched',[f.o2top,f.pct,f.o2succ,f.succ],[72.5,50,2,0]);
 f=L.fdNew();[1,2,3,4,5,6,7,8,9,10].forEach((i)=>L.fdFinish(f,{today:'2026-01-'+String(i).padStart(2,'0'),table:'co2',success:true}));chk('gate: 10 successes and weeks since the first session',[f.succ,L.fdWeeks(f,'2026-01-22'),L.fdWeeks(f,'2026-01-10')],[10,3,1]);
 chk('old saved state gets new fields',L.fdFix({pct:55,days:[1]}).o2top,80)}
+{const fs=require('fs'),html=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
+const v1=(html.match(/const APPV='v(\d+)'/)||[])[1],v2=(sw.match(/bt-v(\d+)/)||[])[1];
+const c=(n,ok,x='')=>{if(!ok)bad++;console.log(ok?'ok':'FAIL',n,x)};
+c('index.html and sw.js carry the same version',v1&&v1==v2,v1+' / '+v2);
+c('sw.js is not empty and handles fetches',sw.length>400&&sw.includes("addEventListener('fetch'"),sw.length+' bytes');
+c('settings footer and log header use the one constant',html.includes('app ${APPV}</p>')&&html.includes("'app '+APPV+' · '")&&!/app v\d+/.test(html.replace("// one place for the version label (Settings footer and log header)","")))}
 process.exit(bad)

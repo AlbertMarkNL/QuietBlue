@@ -13,6 +13,7 @@ label{color:var(--mu);display:block;margin:.5rem 0 .2rem}.m{color:var(--mu);font
 table{width:100%;border-collapse:collapse}td,th{padding:.35rem;text-align:left;border-bottom:1px solid var(--bd)}
 .nt{border-left:3px solid var(--ac);padding:.2rem .7rem;margin:0}
 </style></head><body><div id="app"></div><script src="logic.js"></script><script>
+const APPV='v11';   // one place for the version label (Settings footer and log header)
 const $=document.getElementById('app'),LG=Logic,q=s=>$.querySelector(s);
 let sid=0,t_s=0,pers=false,st=JSON.parse(localStorage.getItem('bt1')||'null')||LG.newState(),lang=localStorage.getItem('btl')||(navigator.language.startsWith('nl')?'nl':'en'),ac,wl,raf,run_=0,tm=[];st.pb=st.pb||[];
 const vg=()=>localStorage.getItem('btv')||'f',th=()=>localStorage.getItem('btt')||'dark',mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -65,7 +66,7 @@ if(e.k=='backup')return ts+' · backup '+e.act;
 return ts+' · '+e.k+c}
 function logscr(){const a=getlog().slice().reverse();
 $.innerHTML=`<h1>${t('lgh')}</h1>`+(a.length?`<div style="font:13px/1.5 ui-monospace,monospace;display:flex;flex-direction:column;gap:.6rem">${a.slice(0,60).map(e=>`<div>${fmt(e)}</div>`).join('')}</div>`:`<p class=m>${t('lge')}</p>`)+`<p class=m style="white-space:pre-line">${t('leg')}</p><button id=cp>${t('lgc')}</button><button id=cl>${t('lgx')}</button><button id=bk>${t('back')}</button>`;
-q('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('app v10 · '+location.href+'\n'+a.map(fmt).join('\n'))};
+q('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('app '+APPV+' · '+location.href+'\n'+a.map(fmt).join('\n'))};
 q('#cl').onclick=()=>{if(confirm(t('lgq'))){setlog([]);logscr()}};q('#bk').onclick=sett}
 function lvlpick(){$.innerHTML=`<h1>${t('sl')}</h1><p>${t('slw')}</p><select id=lv>${LG.L.map((x,i)=>`<option value=${i+1} ${i+1==st.C?'selected':''}>${t('lvl')} ${i+1} · ${x.len} min · ${LG.P[x.p].join('/')}</option>`).join('')}</select><button class=p id=ok>${t('setb')}</button><button id=bk>${t('back')}</button>`;
 q('#ok').onclick=()=>{alog('level',{from:st.C,to:+q('#lv').value});LG.setLevel(st,+q('#lv').value);save();scuba()};q('#bk').onclick=scuba}
@@ -78,7 +79,7 @@ $.innerHTML=`<h1>${t('m3')}</h1><label>${t('theme')}</label><select id=th>${o('d
 <label>${f('sy')}</label><select id=sy>${o(0,f('off'),sy()?1:0)}${o(1,f('on'),sy()?1:0)}</select>
 <h1>${t('pb')}</h1><p class=m>${l?mmss(l.s)+' · '+l.d:t('pbnone')}</p>
 <div style="display:flex;gap:.5rem"><input id=pm type=number min=0 inputmode=numeric placeholder="${t('mn')}"><input id=ps type=number min=0 max=59 inputmode=numeric placeholder="${t('sc')}"></div>
-<button class=p id=sv>${t('savepb')}</button><button id=ms>${t('meas')}</button><h1>${t('bkh')}</h1><p class=m>${t('pers')}: ${pers?t('yes'):t('no')}</p><button id=ex>${t('ex')}</button><button id=imb>${t('im')}</button><input id=im type=file accept=application/json hidden><button id=lgb>${t('lgh')}</button><button id=bk>${t('back')}</button><p class=m>app v7</p>`;
+<button class=p id=sv>${t('savepb')}</button><button id=ms>${t('meas')}</button><h1>${t('bkh')}</h1><p class=m>${t('pers')}: ${pers?t('yes'):t('no')}</p><button id=ex>${t('ex')}</button><button id=imb>${t('im')}</button><input id=im type=file accept=application/json hidden><button id=lgb>${t('lgh')}</button><button id=bk>${t('back')}</button><p class=m>app ${APPV}</p>`;
 q('#ci').onchange=e=>localStorage.setItem('btci',e.target.value);q('#sy').onchange=e=>{if(e.target.value=='1'&&!confirm(f('syc')))return sett();localStorage.setItem('btsy',e.target.value)};q('#vc').onchange=e=>localStorage.setItem('btv',e.target.value);['f','m'].forEach((g,i)=>fetch('audio/'+lang+'_'+g+'/intro_0.mp3',{method:'HEAD'}).then(r=>{const o=q('#vc')&&q('#vc').options[i];if(r.status==404&&o){o.disabled=true;o.textContent+=' ('+t('na')+')'}}).catch(()=>{}));q('#th').onchange=e=>{localStorage.setItem('btt',e.target.value);applyTh()};q('#lg').onchange=e=>{lang=e.target.value;localStorage.setItem('btl',lang);sett()};
 q('#sv').onclick=()=>savePB((+q('#pm').value||0)*60+(+q('#ps').value||0));q('#ms').onclick=meas;q('#lgb').onclick=logscr;q('#bk').onclick=menu;
 q('#ex').onclick=()=>{alog('backup',{act:'export'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'breath',v:5,st,lang,th:th(),vg:vg(),log:getlog(),ci:localStorage.getItem('btci'),sy:localStorage.getItem('btsy')})],{type:'application/json'}));a.download='breath-backup-'+LG.dk()+'.json';a.click()};
