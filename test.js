@@ -24,4 +24,12 @@ chk('preview does not change the real state',JSON.stringify(f),before);
 const q=L.fdPreview(f,'2026-01-27');chk('preview Tuesday: next planned day is Monday in 6 days',q.next,{wd:1,in:6});
 L.fdFinish(f,{today:'2026-01-26',success:true});chk('done today flag',L.fdPreview(f,'2026-01-26').done,true);
 chk('no days chosen: nothing to preview',L.fdPreview(L.fdNew(),'2026-01-26').next,null)}
+{const chk=(n,a,b)=>{const ok=JSON.stringify(a)==JSON.stringify(b);if(!ok)bad++;console.log(ok?'ok':'FAIL',n,JSON.stringify(a))};
+chk('o2 holds PB 3:00, top 80%',[1,2,3,4,5,6,7,8].map(i=>L.o2Hold(180,80,i)),[90,98,105,113,121,129,136,144]);
+chk('o2 holds with top 60%',[1,8].map(i=>L.o2Hold(100,60,i)),[50,60]);
+let f=L.fdNew();f.o2top=62.5;L.fdApply(f,{d:-5},'2026-01-01');chk('o2 top floor 60%, co2 floor 50%',[f.o2top,f.pct],[60,50]);
+f=L.fdNew();L.fdApply(f,{d:-2.5},'2026-01-01');chk('missed sessions lower both levels',[f.pct,f.o2top],[50,77.5]);
+f=L.fdNew();f.o2top=70;L.fdFinish(f,{today:'2026-01-01',table:'o2',success:true});L.fdFinish(f,{today:'2026-01-02',table:'o2',success:true});chk('two o2 successes raise the top, co2 untouched',[f.o2top,f.pct,f.o2succ,f.succ],[72.5,50,2,0]);
+f=L.fdNew();[1,2,3,4,5,6,7,8,9,10].forEach((i)=>L.fdFinish(f,{today:'2026-01-'+String(i).padStart(2,'0'),table:'co2',success:true}));chk('gate: 10 successes and weeks since the first session',[f.succ,L.fdWeeks(f,'2026-01-22'),L.fdWeeks(f,'2026-01-10')],[10,3,1]);
+chk('old saved state gets new fields',L.fdFix({pct:55,days:[1]}).o2top,80)}
 process.exit(bad)

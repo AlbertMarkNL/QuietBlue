@@ -25,7 +25,10 @@ function pbAccept(list,sec,today){const w=list.filter(e=>(new Date(today)-new Da
 function setLevel(s,n){s.C=s.LM=s.raw=n;s.cap=Math.max(s.cap,n);s.day={};s.last=null}
 // ---- freediving CO2 table (rest before each hold: 2:00 down to 0:15)
 const co2Rest=i=>120-15*(i-1);
-const fdNew=()=>({pct:50,okStreak:0,failStreak:0,succ:0,days:[],slots:[],did:[],through:null});
+const o2Hold=(pb,top,i)=>Math.round(pb*(0.5+(top/100-0.5)*(i-1)/7));      // O2 table: 50% of PB rising to top% (rest 2:00)
+const fdNew=()=>({pct:50,o2top:80,okStreak:0,o2ok:0,failStreak:0,succ:0,o2succ:0,last:null,since:null,days:[],slots:[],did:[],through:null});
+const fdFix=f=>Object.assign(fdNew(),f);
+const fdWeeks=(f,today)=>f.since?Math.floor((new Date(today)-new Date(f.since))/6048e5):0;
 const wday=k=>new Date(k+'T12:00:00Z').getUTCDay();
 function fdSlots(f,today){const y=add(today,-1);
  if(f.days.length&&f.through)for(let k=add(f.through,1);k<=y;k=add(k,1))if(f.days.includes(wday(k)))f.slots.push({d:k,done:f.did.includes(k)});
@@ -34,15 +37,17 @@ function fdSlots(f,today){const y=add(today,-1);
 function fdStart(f,today){fdSlots(f,today);let n=f.slots.filter(s=>!s.done&&s.d<today).length;
  if(n&&!f.days.includes(wday(today)))n--;
  return n>=6?{n,rePB:true}:n>=4?{n,d:-5}:n>=2?{n,d:-2.5}:{n,noRise:n==1}}
-function fdApply(f,r,today){if(r.d)f.pct=Math.max(50,f.pct+r.d);f.slots.forEach(s=>{if(!s.done&&s.d<today)s.done=true})}
+function fdApply(f,r,today){if(r.d){f.pct=Math.max(50,f.pct+r.d);f.o2top=Math.max(60,f.o2top+r.d)}f.slots.forEach(s=>{if(!s.done&&s.d<today)s.done=true})}
 function fdFinish(f,o){if(!f.did.includes(o.today))f.did=[...f.did,o.today].slice(-60);
- if(o.success){f.succ++;f.failStreak=0;if(!o.noRise&&++f.okStreak>=2){f.pct=Math.min(70,f.pct+2.5);f.okStreak=0}}
- else{f.okStreak=0;f.failStreak++}
+ const t=o.table=='o2'?'o2':'co2';f.last=t;if(!f.since&&o.today)f.since=o.today;
+ if(o.success){f.failStreak=0;if(t=='o2')f.o2succ++;else f.succ++;
+  if(!o.noRise){if(t=='o2'){if(++f.o2ok>=2){f.o2top=Math.min(80,f.o2top+2.5);f.o2ok=0}}else if(++f.okStreak>=2){f.pct=Math.min(70,f.pct+2.5);f.okStreak=0}}}
+ else{f.okStreak=0;f.o2ok=0;f.failStreak++}
  return f.failStreak>=6?'auto':f.failStreak==3?'prompt':null}
 // notices for the home screens: what happens if the user starts now (never changes the real state)
 function fdNext(f,today){for(let i=1;i<=7;i++){const k=add(today,i);if(f.days.includes(wday(k)))return{wd:wday(k),in:i}}return null}
 function fdPreview(f,today){const r=fdStart(JSON.parse(JSON.stringify(f)),today);
  return{...r,todayPlanned:f.days.includes(wday(today)),done:f.did.includes(today),next:fdNext(f,today)}}
-g.Logic={P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview};
+g.Logic={P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks};
 if(typeof module!=='undefined')module.exports=g.Logic;
 })(typeof window!=='undefined'?window:globalThis);
