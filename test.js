@@ -38,4 +38,12 @@ const c=(n,ok,x='')=>{if(!ok)bad++;console.log(ok?'ok':'FAIL',n,x)};
 c('index.html and sw.js carry the same version',v1&&v1==v2,v1+' / '+v2);
 c('sw.js is not empty and handles fetches',sw.length>400&&sw.includes("addEventListener('fetch'"),sw.length+' bytes');
 c('settings footer and log header use the one constant',html.includes('app ${APPV}</p>')&&html.includes("'app '+APPV+' · '")&&!/app v\d+/.test(html.replace("// one place for the version label (Settings footer and log header)","")))}
+{const chk=(n,a,b)=>{const ok=JSON.stringify(a)==JSON.stringify(b);if(!ok)bad++;console.log(ok?'ok':'FAIL',n,JSON.stringify(a))};
+chk('PB re-test not due after 27 days',L.pbDue([{d:'2026-01-01',s:60}],'2026-01-28'),0);
+chk('PB re-test due after 28 days (4 weeks)',L.pbDue([{d:'2026-01-01',s:60}],'2026-01-29'),4);
+chk('automatic PB lowering does not restart the clock',L.pbDue([{d:'2026-01-01',s:60},{d:'2026-01-20',s:55,auto:true}],'2026-02-12'),6);
+chk('no PB, nothing due',L.pbDue([],'2026-02-12'),0);
+let f=L.fdNew();f.td={d:'2026-03-02',t:'co2'};chk('CO2 done today locks O2',L.fdLocked(f,'2026-03-02'),'o2');
+f.td={d:'2026-03-02',t:'o2'};chk('O2 done today locks CO2',L.fdLocked(f,'2026-03-02'),'co2');
+chk('lock ends the next day',L.fdLocked(f,'2026-03-03'),null);chk('no table today, no lock',L.fdLocked(L.fdNew(),'2026-03-02'),null)}
 process.exit(bad)

@@ -26,7 +26,11 @@ function setLevel(s,n){s.C=s.LM=s.raw=n;s.cap=Math.max(s.cap,n);s.day={};s.last=
 // ---- freediving CO2 table (rest before each hold: 2:00 down to 0:15)
 const co2Rest=i=>120-15*(i-1);
 const o2Hold=(pb,top,i)=>Math.round(pb*(0.5+(top/100-0.5)*(i-1)/7));      // O2 table: 50% of PB rising to top% (rest 2:00)
-const fdNew=()=>({pct:50,o2top:80,okStreak:0,o2ok:0,failStreak:0,succ:0,o2succ:0,last:null,since:null,days:[],slots:[],did:[],through:null});
+const fdNew=()=>({pct:50,o2top:80,okStreak:0,o2ok:0,failStreak:0,succ:0,o2succ:0,last:null,since:null,td:null,days:[],slots:[],did:[],through:null});
+// PB re-test is due 4 weeks after the last measured PB (automatic lowerings do not count); returns weeks, or 0
+const pbDue=(list,today)=>{const l=list.filter(e=>!e.auto).pop();if(!l)return 0;const d=(new Date(today)-new Date(l.d))/864e5;return d>=28?Math.floor(d/7):0};
+// CO2 and O2 are not done on the same day: the table that was not done today is locked
+const fdLocked=(f,today)=>f.td&&f.td.d==today?(f.td.t=='co2'?'o2':'co2'):null;
 const fdFix=f=>Object.assign(fdNew(),f);
 const fdWeeks=(f,today)=>f.since?Math.floor((new Date(today)-new Date(f.since))/6048e5):0;
 const wday=k=>new Date(k+'T12:00:00Z').getUTCDay();
@@ -48,6 +52,6 @@ function fdFinish(f,o){if(!f.did.includes(o.today))f.did=[...f.did,o.today].slic
 function fdNext(f,today){for(let i=1;i<=7;i++){const k=add(today,i);if(f.days.includes(wday(k)))return{wd:wday(k),in:i}}return null}
 function fdPreview(f,today){const r=fdStart(JSON.parse(JSON.stringify(f)),today);
  return{...r,todayPlanned:f.days.includes(wday(today)),done:f.did.includes(today),next:fdNext(f,today)}}
-g.Logic={P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks};
+g.Logic={P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
 if(typeof module!=='undefined')module.exports=g.Logic;
 })(typeof window!=='undefined'?window:globalThis);
