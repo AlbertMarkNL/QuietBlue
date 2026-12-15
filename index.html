@@ -175,7 +175,7 @@ button:disabled{opacity:.4}
 @keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.wv,.hero .water,.cib,#app,.phase.sw{animation:none}.water,.shp,.shb{transition:none!important}}
 </style></head><body><div id="app"></div><script src="logic.js"></script><script>
-const APPV='v14';   // one place for the version label (Settings footer and log header)
+const APPV='v15';   // one place for the version label (Settings footer and log header)
 const $=document.getElementById('app'),LG=Logic,q=s=>$.querySelector(s);
 let sid=0,t_s=0,pers=false,st=JSON.parse(localStorage.getItem('bt1')||'null')||LG.newState(),lang=localStorage.getItem('btl')||(navigator.language.startsWith('nl')?'nl':'en'),ac,wl,raf,run_=0,tm=[],cr=1,track='sc',scAdj=null;st.pb=st.pb||[];
 const vg=()=>localStorage.getItem('btv')||'f',th=()=>localStorage.getItem('btt')||'dark',mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -218,12 +218,12 @@ welt:'Breathing practice for divers: slow breathing for scuba and breath-hold ta
 lvlq:'Where do you want to start?',lvl1:'Start at level 1',lvl1s:'Recommended: 2 minutes, 2 s in, 4 s out',lvlc:'Choose a level',lvlcs:'If you already train regularly',
 pbq:'Your personal best',pbs:'Measure it now with the guided stopwatch, or enter one you know. You can also do this later.',
 voice:'Voice and language',test:'Play a sample',hist:'History',chlv:'Level, last 8 weeks',chpb:'Personal best',chco2:'CO2 level, % of PB',cho2:'O2 level, % of PB',nodata:'Your history shows here after a few sessions.',
-gtrain:'Training',gsafe:'Safety',gsound:'Sound and display',gdata:'Your data',ghelp:'Troubleshooting',vib:'Vibration',vibs:'Short pulses for in, out and hold',
+gtrain:'Training',gsafe:'Safety',gsound:'Sound and display',gdata:'Your data',ghelp:'Troubleshooting',vib:'Vibration',vibs:'Pulses for in, out and hold',
 cancel:'Cancel',ok:'OK',save:'Save',stopq:'Stop this session?',stops:'This session will not count.',stopy:'Stop session',stopn:'Keep going',stophold:'Stop hold',startnow:'Start hold now',
 keptq:['Counts towards your level','Not counted towards your level','Not counted towards your level'],kept:{k_full:'You kept the pace fully',k_half:'You kept the pace more than half the time',k_less:'You kept the pace less than half the time'},
 instead:x=>`Do the ${x} table instead`,est:m=>`About ${m} minutes`,round:'Round',rest:'Rest',hold:'Hold',measured:d=>`Measured ${d}`,nopb:'No personal best yet',again2:'Measure again',
 dn:'done',pl:'planned',ms:'missed',left:'left',of:'of',steps:(a,b)=>`Step ${a} of ${b}`,editplan:'Edit training plan',pbset:'Personal best',
-pbintro:'First do 2 or 3 short, relaxed holds. Then do one relaxed maximum hold and stop at the first strong urge. Do not push.',everyday:'Every day',tracks:'Tracks',nopl:'No days chosen',warm:'Starts with a short warm-up at 2 s in, 4 s out, then slows down to your pace.',onetrack:'Keep at least one track.'},
+pbintro:'First do 2 or 3 short, relaxed holds. Then do one relaxed maximum hold and stop at the first strong urge. Do not push.',everyday:'Every day',tracks:'Tracks',nopl:'No days chosen',warm:'Starts with a short warm-up at 2 s in, 4 s out, then slows down to your pace.',onetrack:'Keep at least one track.',vibt:'Test vibration',vibts:'Feel nothing? Turn up Touch feedback in your phone settings',test2:'Test'},
 nl:{today:'Vandaag',week:'Deze week',prog:'Voortgang',sc:'Scuba',fd:'Freedive',start:'Start',notpl:'Vandaag niet gepland',train:'Toch trainen',done:'Vandaag gedaan',again:'Nog een keer',
 pace:(i,o)=>`${i} s in, ${o} s uit`,mins:m=>`${m} minuten`,lvlof:(c,n)=>`Niveau ${c} van ${n}`,hi:m=>`Hoogst bereikt: ${m}`,
 co2:'CO2-tabel',o2:'O2-tabel',fdmeta:m=>`8 rondes, ongeveer ${m} minuten`,needpb:'Meet je persoonlijk record',needpbs:'Freedive-tabellen zijn gebaseerd op je beste ontspannen hold.',meas:'PB meten',enter:'PB invoeren',
@@ -237,17 +237,19 @@ welt:'Ademtraining voor duikers: langzaam ademen voor scuba en hold-tabellen voo
 lvlq:'Waar wil je beginnen?',lvl1:'Begin op niveau 1',lvl1s:'Aanbevolen: 2 minuten, 2 s in, 4 s uit',lvlc:'Kies een niveau',lvlcs:'Als je al regelmatig traint',
 pbq:'Je persoonlijk record',pbs:'Meet het nu met de begeleide stopwatch, of voer er een in die je kent. Dit kan ook later.',
 voice:'Stem en taal',test:'Voorbeeld afspelen',hist:'Geschiedenis',chlv:'Niveau, laatste 8 weken',chpb:'Persoonlijk record',chco2:'CO2-niveau, % van PB',cho2:'O2-niveau, % van PB',nodata:'Na een paar sessies zie je hier je geschiedenis.',
-gtrain:'Training',gsafe:'Veiligheid',gsound:'Geluid en weergave',gdata:'Je gegevens',ghelp:'Problemen oplossen',vib:'Trillen',vibs:'Korte trillingen bij in, uit en hold',
+gtrain:'Training',gsafe:'Veiligheid',gsound:'Geluid en weergave',gdata:'Je gegevens',ghelp:'Problemen oplossen',vib:'Trillen',vibs:'Trillingen bij in, uit en hold',
 cancel:'Annuleren',ok:'OK',save:'Opslaan',stopq:'Deze sessie stoppen?',stops:'Deze sessie telt dan niet mee.',stopy:'Sessie stoppen',stopn:'Doorgaan',stophold:'Hold stoppen',startnow:'Hold nu starten',
 keptq:['Telt mee voor je niveau','Telt niet mee voor je niveau','Telt niet mee voor je niveau'],kept:{k_full:'Je hield het tempo helemaal vol',k_half:'Je hield het tempo meer dan de helft vol',k_less:'Je hield het tempo minder dan de helft vol'},
 instead:x=>`Doe de ${x}-tabel`,est:m=>`Ongeveer ${m} minuten`,round:'Ronde',rest:'Rust',hold:'Hold',measured:d=>`Gemeten op ${d}`,nopb:'Nog geen persoonlijk record',again2:'Opnieuw meten',
 dn:'gedaan',pl:'gepland',ms:'gemist',left:'over',of:'van',steps:(a,b)=>`Stap ${a} van ${b}`,editplan:'Trainingsplan wijzigen',pbset:'Persoonlijk record',
-pbintro:'Doe eerst 2 of 3 korte, ontspannen holds. Doe dan één ontspannen maximale hold en stop bij de eerste sterke prikkel. Niet forceren.',everyday:'Elke dag',tracks:'Onderdelen',nopl:'Geen dagen gekozen',warm:'Begint met een korte opwarming op 2 s in, 4 s uit, en vertraagt dan naar jouw tempo.',onetrack:'Houd minstens één onderdeel.'}};
+pbintro:'Doe eerst 2 of 3 korte, ontspannen holds. Doe dan één ontspannen maximale hold en stop bij de eerste sterke prikkel. Niet forceren.',everyday:'Elke dag',tracks:'Onderdelen',nopl:'Geen dagen gekozen',warm:'Begint met een korte opwarming op 2 s in, 4 s uit, en vertraagt dan naar jouw tempo.',onetrack:'Houd minstens één onderdeel.',vibt:'Trillen testen',vibts:'Voel je niets? Zet Aanraakfeedback hoger in je telefooninstellingen',test2:'Test'}};
 const v=k=>V[lang][k];
 const t=k=>T[lang][k],save=()=>localStorage.setItem('bt1',JSON.stringify(st));
 const IC={back:'<svg class=i viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',chev:'<svg class=i viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',gear:'<svg class=i viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',check:'<svg class=i viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>',info:'<svg class=i viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',play:'<svg class=i viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'};
 const WAVE='<div class=water><svg class=wv viewBox="0 0 1200 16" preserveAspectRatio="none"><path d="M0 8Q150 0 300 8T600 8T900 8T1200 8V16H0Z"/></svg><svg class="wv b" viewBox="0 0 1200 16" preserveAspectRatio="none"><path d="M0 8Q150 16 300 8T600 8T900 8T1200 8V16H0Z"/></svg></div>';
 const lv=x=>document.body.style.setProperty('--lv',x);
+// vibration patterns in ms: long enough to feel while lying down (in: one long pulse, out: two pulses)
+const VB={in:300,out:[160,120,160],hold:600,end:[300,150,300],alarm:400,test:[300,150,300]};
 const vib=p=>{if(localStorage.getItem('btvib')!='0'&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 
 /* ---------- navigation: in-app back arrow and the phone's back button do the same thing ---------- */
@@ -433,13 +435,13 @@ function sett(){const P_=PL(),l=st.pb[st.pb.length-1],sdn=[v('sc'),v('fd')].filt
  view(`${hdr()}<h1>${t('m3')}</h1>
  <h2>${v('gtrain')}</h2><div class=list><button class=row id=pl><span class=tt><b>${v('plan')}</b><small>${sdn}</small></span>${IC.chev}</button>${P_.fd?`<button class=row id=pb><span class=tt><b>${v('pbset')}</b><small>${l?mmss(l.s):v('nopb')}</small></span>${IC.chev}</button>`:''}</div>
  ${P_.fd?`<h2>${v('gsafe')}</h2><div class=list><div class=set><span>${f('ci')}</span>${tog('tci',ci())}</div><div class=set><span>${f('sy')}</span>${tog('tsy',sy())}</div></div>`:''}
- <h2>${v('gsound')}</h2><div class=list>${soundRows()}<div class=set><span>${t('theme')}</span>${seg('sth',[['dark',t('dark')],['light',t('light')]],th())}</div>${'vibrate' in navigator?`<div class=set><span class=tt>${v('vib')}<small>${v('vibs')}</small></span>${tog('tvb',localStorage.getItem('btvib')!='0')}</div>`:''}</div>
+ <h2>${v('gsound')}</h2><div class=list>${soundRows()}<div class=set><span>${t('theme')}</span>${seg('sth',[['dark',t('dark')],['light',t('light')]],th())}</div>${'vibrate' in navigator?`<div class=set><span class=tt>${v('vib')}<small>${v('vibs')}</small></span>${tog('tvb',localStorage.getItem('btvib')!='0')}</div><div class=set><span class=tt>${v('vibt')}<small>${v('vibts')}</small></span><button class=tl id=vbt style='align-self:center'>${v('test2')}</button></div>`:''}</div>
  <h2>${v('gdata')}</h2><div class=list><button class=row id=ex><span class=tt><b>${t('ex')}</b><small>${t('pers')}: ${pers?t('yes'):t('no')}</small></span></button><button class=row id=imb><span class=tt><b>${t('im')}</b></span></button></div><input id=im type=file accept=application/json hidden>
  <h2>${v('ghelp')}</h2><div class=list><button class=row id=lgb><span class=tt><b>${t('lgh')}</b></span>${IC.chev}</button></div>
  <p class="m c" style="margin-top:1rem">app ${APPV}</p>`,{back:home});
  q('#pl').onclick=plan;if(q('#pb'))q('#pb').onclick=fdpage;
  if(P_.fd){togOn('tci',n=>localStorage.setItem('btci',n?'1':'0'));togOn('tsy',async n=>{if(n&&!(await ask2(f('syc'),f('on'))))return false;localStorage.setItem('btsy',n?'1':'0')})}
- bindSound(sett);segOn('sth',x=>{localStorage.setItem('btt',x);applyTh()});if(q('#tvb'))togOn('tvb',n=>{localStorage.setItem('btvib',n?'1':'0');if(n)vib(60)});q('#lgb').onclick=logscr;
+ bindSound(sett);segOn('sth',x=>{localStorage.setItem('btt',x);applyTh()});if(q('#vbt'))q('#vbt').onclick=()=>{if(navigator.vibrate)navigator.vibrate(VB.test)};if(q('#tvb'))togOn('tvb',n=>{localStorage.setItem('btvib',n?'1':'0');if(n)vib(VB.test)});q('#lgb').onclick=logscr;
  q('#ex').onclick=()=>{alog('backup',{act:'export'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'breath',v:6,st,lang,th:th(),vg:vg(),log:getlog(),ci:localStorage.getItem('btci'),sy:localStorage.getItem('btsy'),vib:localStorage.getItem('btvib')})],{type:'application/json'}));a.download='breath-backup-'+LG.dk()+'.json';a.click()};
  q('#imb').onclick=()=>q('#im').click();
  q('#im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!='breath'||!d.st||!d.st.day)throw 0;if(!(await ask2(t('imc'),t('im'))))return;
@@ -476,7 +478,7 @@ function tones(pl,t0){pl.forEach(b=>{tn(t0+b.t,520);tn(t0+b.t+b.i,390)})}
 // the water rises while breathing in and falls while breathing out; the gauge marker moves down through the session
 function anim(pl,t0,stop,end,len,p){let k=0,lp='';const ph=q('#ph'),ps=q('#phs'),rd=q('#rd'),gm=q('#gm'),rm=q('#rm');(function fr(){const n=ac.currentTime-t0;if(n>=stop)return fin(len,p);
 if(n>=0&&n<end){while(k<pl.length-1&&n>=pl[k+1].t)k++;const b=pl[k],uu=n-b.t,inh=uu<b.i,r=inh?uu/b.i:1-(uu-b.i)/b.o;
-lv((.1+.78*r).toFixed(4));const tx=inh?t('in'):t('out');if(tx!=lp){lp=tx;ph.textContent=tx;ph.classList.remove('sw');void ph.offsetWidth;ph.classList.add('sw');if(rd)rd.style.opacity=0;vib(inh?60:[25,70,25])}
+lv((.1+.78*r).toFixed(4));const tx=inh?t('in'):t('out');if(tx!=lp){lp=tx;ph.textContent=tx;ph.classList.remove('sw');void ph.offsetWidth;ph.classList.add('sw');if(rd)rd.style.opacity=0;vib(inh?VB.in:VB.out)}
 ps.textContent=Math.ceil(inh?b.i-uu:b.i+b.o-uu)}
 else if(n>=end&&lp){lp='';ph.textContent='';ps.textContent='';lv(.1)}
 if(gm)gm.style.top=Math.min(1,Math.max(0,n)/end)*100+'%';
@@ -501,7 +503,7 @@ function runTTS(pl,len,p,w,end,a){sp(T[lang].i2(a[0],a[1],p),()=>{if(!run_)retur
 tm.push(setTimeout(()=>{if(!run_)return;const t0=ac.currentTime+.3;tones(pl,t0);if(p)say(t('tgt'),w*1000+300);
 for(let s=30;s<end-10;s+=30)if(!p||Math.abs(s-w)>5)say(t('pr')(s),s*1000+300);anim(pl,t0,end,end,len,p)},3500))})}
 // after a scuba session: the answer decides whether it counts, so each answer says so
-function fin(len,p){alogu(sid,{out:'o_fin',el:Math.round((Date.now()-t_s)/1000)});stopAll();vib([120,80,120]);
+function fin(len,p){alogu(sid,{out:'o_fin',el:Math.round((Date.now()-t_s)/1000)});stopAll();vib(VB.end);
 view(`<div class=sp></div><p class=q>${t('q')}</p><div class=sp></div><div class=btns>`+t('a').map((a,i)=>`<button class=opt data-v=${i}><span class=tt><b>${a}</b><small>${v('keptq')[i]}</small></span></button>`).join('')+`</div>`,{m:'ask'});
 $.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{if(b.dataset.v==0){LG.record(st,LG.dk(),LG.lvl(len,p));st.log.push([LG.dk(),len,p]);st.log=st.log.slice(-200);
 if(st.raw>st.cap&&st.cap<25&&(await ask2(`${t('ext')} ${LG.L[st.cap].len} ${t('min')}`,f('yes'),f('no'))))LG.extend(st)}scAdj=null;alogu(sid,{kept:['k_full','k_half','k_less'][+b.dataset.v],lvlAfter:st.C});save();home()})}
@@ -523,7 +525,7 @@ at((rest-6)*1000,()=>say_('f_in'));at((rest-2)*1000,()=>say_('f_almost'));at(res
 iv=setInterval(()=>{const l=Math.max(0,rest-(Date.now()-t0)/1000),e=q('#tm'),h=q('#now');if(e){e.textContent=mmss(Math.ceil(l));lv((.08+.8*(1-l/rest)).toFixed(3))}if(h)h.hidden=l>6},250)})}
 // hold: fully under, the water drains as the hold runs out; a large Stop button ends it early
 function fhold(H,say_){return new Promise(res=>{const t0=Date.now();let d=0,iv;
-scr(`<div class=imm><p class="clock m">${v('round')} ${cr} ${v('of')} 8</p><div class=sp></div><div class=big id=tm>${mmss(H)}</div><p class=what>${f('hold')}</p><div class=sp></div><div class=btns><button class=stopx id=sh>${v('stophold')}</button></div></div>${gauge(8,cr-1,(cr-.5)/8)}`,'hold');lv(1);vib(250);
+scr(`<div class=imm><p class="clock m">${v('round')} ${cr} ${v('of')} 8</p><div class=sp></div><div class=big id=tm>${mmss(H)}</div><p class=what>${f('hold')}</p><div class=sp></div><div class=btns><button class=stopx id=sh>${v('stophold')}</button></div></div>${gauge(8,cr-1,(cr-.5)/8)}`,'hold');lv(1);vib(VB.hold);
 const end=()=>{if(d)return;d=1;clearInterval(iv);res(Math.min(H,Math.round((Date.now()-t0)/1000)))};q('#sh').onclick=end;
 const at=(s,id)=>tm.push(setTimeout(()=>{if(run_&&!d)say_(id)},s*1000)),cues=['f_jaw','f_shoulders','f_hands','f_soft'];let k=0;
 for(let s=30;s<=H-15;s+=30)if(!(H>=40&&Math.abs(s-H/2)<6)&&!(H>=70&&Math.abs(s-(H-30))<6))at(s,cues[k++%4]);
@@ -533,7 +535,7 @@ iv=setInterval(()=>{const l=Math.max(0,H-(Date.now()-t0)/1000),e=q('#tm');if(e){
 function checkin(){return new Promise(res=>{let d=0,al,iv;scr(`<div class=sp></div><button class="p cib" id=ci>${f('cik')}</button><p class="m c" id=cw></p><div class=sp></div>`,'ask');const c0=Date.now();
 iv=setInterval(()=>{const e=q('#cw');if(e&&!al)e.textContent=f('cin').replace('{s}',Math.max(0,15-Math.floor((Date.now()-c0)/1000)))},250);
 const fin_=ok=>{if(d)return;d=1;clearInterval(al);clearInterval(iv);res(ok)};q('#ci').onclick=()=>fin_(true);
-tm.push(setTimeout(()=>{if(d)return;q('#cw').textContent=f('ciw');al=setInterval(()=>{tn(ac.currentTime,980);vib(200)},500);q('#ci').onclick=()=>fin_(false)},15000))})}
+tm.push(setTimeout(()=>{if(d)return;q('#cw').textContent=f('ciw');al=setInterval(()=>{tn(ac.currentTime,980);vib(VB.alarm)},500);q('#ci').onclick=()=>fin_(false)},15000))})}
 async function fdrun(tb){track='fd';const f_=st.fd=LG.fdFix(st.fd),p=st.pb[st.pb.length-1],o2=tb=='o2';if(!p)return fdpage();const pb=p.s,today=LG.dk(),lk0=LG.fdLocked(f_,today);if(lk0==tb){await ask(f('lock1').replace('{x}',tb=='o2'?'CO2':'O2').replace('{y}',o2?'O2':'CO2'),[f('done')]);return fdpage()}
 let r=LG.fdStart(f_,today);
 if(r.rePB){if(await ask(f('m6'),[f('m6a'),f('m6b')])==0)return meas(fdpage);r={n:r.n,d:-5}}
@@ -554,7 +556,7 @@ src.onended=()=>{const i=live.indexOf(src);if(i>=0)live.splice(i,1)};busy=at+b.d
 say_(st_);await wait(cl?B[st_].duration*1000+700:7000);
 let ptr=1,miss=0,last=0,down=false,retried=false,pbre=false,acts=[],tgs=[],rows=[],out='o_fin';
 for(let s=1;s<=8&&run_;s++){cr=s;const rest=o2?120:LG.co2Rest(ptr),H=down&&last?last:hf(ptr);await frest(s,rest,say_);if(!run_)return;
-const a=await fhold(H,say_);if(!run_)return;tn(ac.currentTime,660);vib([120,80,120]);say_('f_end');
+const a=await fhold(H,say_);if(!run_)return;tn(ac.currentTime,660);vib(VB.end);say_('f_end');
 const bad=a<H*.9;acts.push(a);tgs.push(H);rows.push([ptr,rest,H,a]);if(!f_.td||f_.td.d!=today){f_.td={d:today,t:tb};save()}
 if(bad){miss++;if(o2){if(ptr==1){if(retried)pbre=true;retried=true}else down=true}}      // O2: step down to the last successful hold; first hold: one retry
 else if(!o2)ptr++;else if(down)down=false;else{ptr++;last=H}
