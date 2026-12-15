@@ -32,6 +32,12 @@ f=L.fdNew();L.fdApply(f,{d:-2.5},'2026-01-01');chk('missed sessions lower both l
 f=L.fdNew();f.o2top=70;L.fdFinish(f,{today:'2026-01-01',table:'o2',success:true});L.fdFinish(f,{today:'2026-01-02',table:'o2',success:true});chk('two o2 successes raise the top, co2 untouched',[f.o2top,f.pct,f.o2succ,f.succ],[72.5,50,2,0]);
 f=L.fdNew();[1,2,3,4,5,6,7,8,9,10].forEach((i)=>L.fdFinish(f,{today:'2026-01-'+String(i).padStart(2,'0'),table:'co2',success:true}));chk('gate: 10 successes and weeks since the first session',[f.succ,L.fdWeeks(f,'2026-01-22'),L.fdWeeks(f,'2026-01-10')],[10,3,1]);
 chk('old saved state gets new fields',L.fdFix({pct:55,days:[1]}).o2top,80)}
+{const chk=(n,a,b)=>{const ok=JSON.stringify(a)==JSON.stringify(b);if(!ok)bad++;console.log(ok?'ok':'FAIL',n,JSON.stringify(a))};
+// 2026-01-05 is a Monday. Plan: Mon, Wed, Fri
+let s=L.newState();s.sdays=[1,3,5];L.record(s,'2026-01-05',8);L.record(s,'2026-01-07',8);chk('planned Mon+Wed at level: up one, rest day costs nothing',[s.C,s.day['2026-01-06']],[9,8]);
+s=L.newState();s.sdays=[1,3,5];L.record(s,'2026-01-05',8);L.gaps(s,'2026-01-11');chk('missed Wed and Fri: two steps down, weekend kept',[s.day['2026-01-06'],s.day['2026-01-07'],s.day['2026-01-09'],s.day['2026-01-10']],[8,7,6,6]);
+s=L.newState();L.record(s,'2026-01-05',8);L.gaps(s,'2026-01-07');chk('no plan: every day counts as before',[s.day['2026-01-06'],s.day['2026-01-07']],[7,6]);
+chk('planned check',[L.sPlanned({sdays:[1]},'2026-01-05'),L.sPlanned({sdays:[1]},'2026-01-06'),L.sPlanned({sdays:[]},'2026-01-06')],[true,false,true])}
 {const fs=require('fs'),html=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');
 const v1=(html.match(/const APPV='v(\d+)'/)||[])[1],v2=(sw.match(/bt-v(\d+)/)||[])[1];
 const c=(n,ok,x='')=>{if(!ok)bad++;console.log(ok?'ok':'FAIL',n,x)};

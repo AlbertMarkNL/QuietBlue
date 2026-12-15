@@ -11,8 +11,11 @@ function ev(s,k){const t=s.day[k]||0,y=s.day[add(k,-1)]||0,p=s.C;let c;
  if(t&&y){const m=Math.min(t,y);c=m>=p?Math.max(Math.max(t,y),m+1):Math.max(t,y)}else c=Math.max(p,t);
  s.raw=c;s.C=Math.min(c,s.cap);s.LM=Math.max(s.LM,s.C);return s.C}
 // fill days without a counted session: previous day's level minus 1 (floor 1)
-function gaps(s,upTo){if(!s.last)return;for(let k=add(s.last,1);k<=upTo;k=add(k,1)){
- if(!s.day[k]){s.day[k]=Math.max(1,(s.day[add(k,-1)]||1)-1);ev(s,k)}s.last=k}}
+// fill days without a counted session. Planned days (s.sdays, weekdays 0=Sun; empty = every day) that were missed:
+// previous day's level minus 1 (floor 1). Days off in the plan: carry the previous level, no level change.
+function gaps(s,upTo){if(!s.last)return;const pd=s.sdays&&s.sdays.length?s.sdays:null;for(let k=add(s.last,1);k<=upTo;k=add(k,1)){
+ if(!s.day[k]){const pv=s.day[add(k,-1)]||1;if(pd&&!pd.includes(wday(k)))s.day[k]=pv;else{s.day[k]=Math.max(1,pv-1);ev(s,k)}}s.last=k}}
+const sPlanned=(s,k)=>!(s.sdays&&s.sdays.length)||s.sdays.includes(wday(k));
 function record(s,k,level){gaps(s,add(k,-1));s.day[k]=Math.max(s.day[k]||0,level);ev(s,k);s.last=k}
 function extend(s){s.cap=Math.min(25,s.cap+1);s.C=Math.min(s.raw,s.cap);s.LM=Math.max(s.LM,s.C)}
 // breath list: warm-up steps through paces from 2/4, 30 s per step, max 50% of session
@@ -52,6 +55,6 @@ function fdFinish(f,o){if(!f.did.includes(o.today))f.did=[...f.did,o.today].slic
 function fdNext(f,today){for(let i=1;i<=7;i++){const k=add(today,i);if(f.days.includes(wday(k)))return{wd:wday(k),in:i}}return null}
 function fdPreview(f,today){const r=fdStart(JSON.parse(JSON.stringify(f)),today);
  return{...r,todayPlanned:f.days.includes(wday(today)),done:f.did.includes(today),next:fdNext(f,today)}}
-g.Logic={P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
+g.Logic={sPlanned,wday,P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
 if(typeof module!=='undefined')module.exports=g.Logic;
 })(typeof window!=='undefined'?window:globalThis);
