@@ -65,6 +65,17 @@ const CUE={en_f:{praise_1:2.74,praise_2:3.44,praise_3:2.09},en_m:{praise_1:2.42,
 // when (seconds after the first breath) to start a praise clip so its cue lands on the start of an in-breath (out=false) or out-breath (out=true).
 // after = earliest allowed start, dur = clip length, end = end of the last breath. Falls back to "after" when there is no room before the end.
 function cueStart(pl,off,out,after,dur,end,lead=.15){for(const b of pl){const s=b.t+(out?b.i:0)-off-lead;if(s>=after)return s+dur<=end+.3?s:after}return after}
-g.Logic={CLIPS_SC,CUE,cueStart,sPlanned,wday,P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
+// ---- one freedive session: which rest and hold come next, and what a hold's result does (moved out of index.html so it can be tested)
+// tb = 'co2' | 'o2'; f = freedive state (pct, o2top). ptr = table step reached; down = O2 stepped back after a failed hold; last = last successful O2 hold
+const fdSess=(tb,pb,f)=>({o2:tb=='o2',pb,pct:f.pct,top:f.o2top,ptr:1,miss:0,last:0,down:false,retried:false,pbre:false});
+const fdRestFor=q=>q.o2?120:co2Rest(q.ptr);
+const fdHoldFor=q=>q.down&&q.last?q.last:(q.o2?o2Hold(q.pb,q.top,q.ptr):Math.round(q.pb*q.pct/100));
+// a hold of a seconds against target H: under 90% is failed. CO2: the step stays. O2: step back to the last successful hold; a failed first hold gets one retry, a second failure asks for a PB re-test
+function fdAfter(q,H,a){const bad=a<H*.9;
+ if(bad){q.miss++;if(q.o2){if(q.ptr==1){if(q.retried)q.pbre=true;q.retried=true}else q.down=true}}
+ else if(!q.o2)q.ptr++;else if(q.down)q.down=false;else{q.ptr++;q.last=H}
+ return bad}
+const fdOk=(q,out)=>out=='o_fin'&&q.miss==0&&q.ptr==9;
+g.Logic={fdSess,fdRestFor,fdHoldFor,fdAfter,fdOk,CLIPS_SC,CUE,cueStart,sPlanned,wday,P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
 if(typeof module!=='undefined')module.exports=g.Logic;
 })(typeof window!=='undefined'?window:globalThis);

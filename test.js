@@ -64,4 +64,35 @@ chk('in cue lands on an in-breath start (minus the .15 lead)',[Math.round((a+2.7
 chk('out cue lands on an out-breath start',[Math.round((b+2.09+.15-2)*100)%600,b>=30.3],[0,true]);
 chk('no room before the end: falls back to the earliest start',L.cueStart(pl,2.74,false,115,5.1,118),115);
 const cp=JSON.stringify(html).includes('ci=()=>localStorage.getItem(\'btci\')!=\'0\'');chk('check-in defaults to on',cp,true)}
+{const chk=(n,a,b)=>{const ok=JSON.stringify(a)==JSON.stringify(b);if(!ok)bad++;console.log(ok?'ok':'FAIL',n,JSON.stringify(a))};
+const run=(tb,res)=>{const q=L.fdSess(tb,180,{pct:50,o2top:80}),seen=[];res.forEach(a=>{const H=L.fdHoldFor(q),r=L.fdRestFor(q);const bad=L.fdAfter(q,H,a<0?Math.round(H*(1+a)):a);seen.push([q.ptr,r,H,bad])});return [q,seen]};
+{const [q]=run('co2',[90,90,90,90,90,90,90,90]);chk('CO2: eight good holds finish the table',[q.ptr,q.miss,L.fdOk(q,'o_fin')],[9,0,true])}
+{const [q,s]=run('co2',[90,90,-.2,90]);chk('CO2: a failed hold repeats the same step (rest and hold)',[q.ptr,q.miss,s[3][1],s[3][2]],[4,1,90,90])}
+{const q=L.fdSess('co2',180,{pct:55,o2top:80});chk('CO2: hold is 55% of PB, rest follows the step',[L.fdHoldFor(q),L.fdRestFor(q)],[99,120])}
+{const q=L.fdSess('o2',180,{pct:50,o2top:80});chk('O2: rest is always 2:00, first hold 50% of PB',[L.fdRestFor(q),L.fdHoldFor(q)],[120,90])}
+{const q=L.fdSess('o2',180,{pct:50,o2top:80});L.fdAfter(q,90,60);chk('O2: first hold fails once: retry, no PB re-test yet',[q.ptr,q.retried,q.pbre],[1,true,false]);L.fdAfter(q,90,60);chk('O2: first hold fails twice: asks for a PB re-test',q.pbre,true)}
+{const q=L.fdSess('o2',180,{pct:50,o2top:80});L.fdAfter(q,L.fdHoldFor(q),90);L.fdAfter(q,L.fdHoldFor(q),98);const h3=L.fdHoldFor(q);L.fdAfter(q,h3,50);
+ chk('O2: failed hold steps back to the last successful hold',[q.ptr,q.down,L.fdHoldFor(q)],[3,true,98]);L.fdAfter(q,L.fdHoldFor(q),98);
+ chk('O2: after the step-back hold succeeds the target rises again (step stays)',[q.ptr,q.down,L.fdHoldFor(q)],[3,false,h3]);chk('O2: a failed session is not ok',L.fdOk(q,'o_fin'),false)}
+{const q=L.fdSess('co2',180,{pct:50,o2top:80});for(let i=0;i<8;i++)L.fdAfter(q,90,90);chk('stopping early is never ok',L.fdOk(q,'o_stop'),false)}
+}
+{const chk=(n,a,b)=>{const ok=JSON.stringify(a)==JSON.stringify(b);if(!ok)bad++;console.log(ok?'ok':'FAIL',n,JSON.stringify(a))};
+for(const [len,p] of [[2,0],[10,3],[20,6]]){const pl=L.plan(len,p),z=pl[pl.length-1],end=z.t+z.i+z.o,T=len*60;
+ chk('plan '+len+' min, pace '+p+': whole breaths, ends within one breath of the length',[end>=T,end<T+L.P[p][0]+L.P[p][1]],[true,true]);
+ const wu=pl.filter(b=>b.t<Math.min(p*30,T/2));chk('plan '+len+'/'+p+': warm-up starts at 2/4 and is at most half the session',[pl[0].i,pl[0].o,wu.length?wu[wu.length-1].t<=T/2:true],[2,4,true]);
+ chk('plan '+len+'/'+p+': ends at the target pace',[z.i,z.o],L.P[p])}}
+{const fs=require('fs'),path=require('path'),chk=(n,ok,x='')=>{if(!ok)bad++;console.log(ok?'ok':'FAIL',n,x)};
+const sw=fs.readFileSync(__dirname+'/sw.js','utf8'),list=n=>JSON.parse(sw.match(new RegExp('const[^;]*?'+n+"=(\\[.*?\\])"))[1].replace(/'/g,'"'));
+const core=list('CORE'),opt=list('OPT'),miss=[...core,...opt].filter(f=>f!='./'&&!fs.existsSync(path.join(__dirname,f)));
+chk('every file the service worker stores exists next to it',miss.length==0,miss.join(', '));
+const man=JSON.parse(fs.readFileSync(__dirname+'/manifest.webmanifest','utf8'));
+chk('manifest: id, lang, description, start_url',!!(man.id&&man.lang&&man.description&&man.start_url));
+chk('manifest: icons exist and any/maskable are separate entries',man.icons.every(i=>fs.existsSync(path.join(__dirname,i.src)))&&man.icons.every(i=>!/ /.test(i.purpose||'any')),man.icons.map(i=>i.purpose).join(','));
+const html=fs.readFileSync(__dirname+'/index.html','utf8');
+chk('theme colour in manifest and html agree',html.includes('name="theme-color" content="'+man.theme_color+'"'),man.theme_color);
+chk('html lang follows the chosen language',html.includes('document.documentElement.lang=lang'));
+chk('every Dutch string has an English twin and the other way round (T, F, V)',(()=>{const vm=require('vm'),js=html.match(/<script>([\s\S]*)<\/script>/)[1],stub=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':stub(),apply:()=>stub(),set:()=>true}),
+ ctx={document:stub(),window:{},localStorage:{getItem:()=>null,setItem(){}},navigator:{language:'en'},Logic:L,location:{href:''},speechSynthesis:stub(),history:stub(),addEventListener(){},matchMedia:()=>stub(),requestAnimationFrame(){}};vm.createContext(ctx);try{vm.runInContext(js,ctx)}catch(e){}
+ const diff=[];const cmp=(a,b,p)=>{if(a&&typeof a=='object'&&b&&typeof b=='object')new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if(!(k in a))diff.push('nl lacks '+p+k);else if(!(k in b))diff.push('en lacks '+p+k);else cmp(a[k],b[k],p+k+'.')});else if(typeof a=='string'&&(!a.trim()||!b.trim()))diff.push('empty '+p)};
+ for(const n of ['T','F','V']){const o=vm.runInContext(n,ctx);cmp(o.nl,o.en,n+'.')}return diff.length==0})())}
 process.exit(bad)

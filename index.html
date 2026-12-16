@@ -2,7 +2,7 @@
 <style>
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{--bg:#04161d;--bg2:#0b2e36;--tx:#e9f5f1;--mu:#86a7a6;--ac:#7fd6c8;--on:#04161d;--ln:rgba(233,245,241,.12);--fill:rgba(233,245,241,.05);--card:rgba(233,245,241,.055);--sheet:#0d2a32;--amb:#e7b04f;--w1:rgba(52,150,145,.55);--w2:rgba(8,58,66,.92);--serif:Fraunces,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-html[data-theme=light]{--bg:#eef6f3;--bg2:#d5ebe6;--tx:#0e2f37;--mu:#52737a;--ac:#1f7f77;--on:#fff;--ln:rgba(14,47,55,.13);--fill:rgba(14,47,55,.04);--card:rgba(255,255,255,.72);--sheet:#fbfdfc;--amb:#9a6814;--w1:rgba(95,179,169,.55);--w2:rgba(32,110,112,.85)}
+html[data-theme=light]{--bg:#eef6f3;--bg2:#d5ebe6;--tx:#0e2f37;--mu:#46676e;--ac:#19726c;--on:#fff;--ln:rgba(14,47,55,.13);--fill:rgba(14,47,55,.04);--card:rgba(255,255,255,.72);--sheet:#fbfdfc;--amb:#85590f;--w1:rgba(95,179,169,.55);--w2:rgba(32,110,112,.85)}
 /* session screens are always dark: they are used lying down, often in a dim room */
 body[data-m=sess],body[data-m=rest],body[data-m=hold],body[data-m=load]{--bg:#04161d;--bg2:#0b2e36;--tx:#e9f5f1;--mu:#93b3b1;--ac:#7fd6c8;--on:#04161d;--ln:rgba(233,245,241,.16);--fill:rgba(233,245,241,.06);--sheet:#0d2a32;--w1:rgba(52,150,145,.55);--w2:rgba(8,58,66,.92)}
 body[data-m=hold]{--w1:rgba(30,96,122,.6);--w2:rgba(2,16,26,.97)}
@@ -31,6 +31,7 @@ h3{font:430 1.35rem/1.2 var(--serif);font-variation-settings:"SOFT" 100;margin:0
 .lead{font-size:1.05rem;line-height:1.6}
 .nt,.wn{border-left:2px solid var(--ac);padding:.1rem 0 .1rem .85rem;font-size:.93rem}
 .wn{border-color:var(--amb)}
+.pzo{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:.8rem;text-align:center;padding:calc(1rem + env(safe-area-inset-top)) 1.4rem calc(1.4rem + env(safe-area-inset-bottom));background:#04161d;color:var(--tx)}.pzo>*{width:100%;max-width:30rem}.pzo .sp{flex:1}
 .sp{display:flex;flex-direction:column;gap:.95rem;margin:0;padding:0;list-style:none}.sp li{border-left:2px solid var(--amb);padding-left:.85rem}.sp b{display:block;font-weight:600}.sp span{display:block;color:var(--mu);font-size:.93rem;line-height:1.45;margin-top:.1rem}
 .top{min-height:48px;display:flex;align-items:center;justify-content:space-between}
 
@@ -180,8 +181,8 @@ button:disabled{opacity:.4}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(127,214,200,.45)}100%{box-shadow:0 0 0 28px rgba(127,214,200,0)}}
 @keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.wv,.hero .water,.cib,#app,.phase.sw{animation:none}.water,.shp,.shb{transition:none!important}}
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="tt" viewBox="0 0 200 200"><mask id="mtt"><rect width="200" height="200" fill="#fff"/><g fill="#000"><path d="M100 66Q96.8 117.0 100 168Q103.2 117.0 100 66Z"/><path d="M86 70Q74.4 114.0 92 158Q79.6 114.0 86 70Z"/><path d="M114 70Q120.4 114.0 108 158Q125.6 114.0 114 70Z"/></g></mask><g fill="currentColor" mask="url(#mtt)"><ellipse cx="100" cy="39" rx="12.5" ry="14"/><path d="M100 56C130 56 144 78 144 103C144 132 124 156 100 181C76 156 56 132 56 103C56 78 70 56 100 56Z"/><path d="M68 82C52 66 30 66 12 98C11 104 15 107 21 103C35 95 50 95 66 101Z"/><path d="M132 82C148 66 170 66 188 98C189 104 185 107 179 103C165 95 150 95 134 101Z"/><path d="M77 148C65 149 57 158 58 169C59 173 63 174 67 170C71 164 77 160 84 157Z"/><path d="M123 148C135 149 143 158 142 169C141 173 137 174 133 170C129 164 123 160 116 157Z"/></g></symbol></defs></svg><div id="app"></div><script src="logic.js"></script><script>
-const APPV='v17';   // one place for the version label (Settings footer and log header)
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="tt" viewBox="0 0 200 200"><mask id="mtt"><rect width="200" height="200" fill="#fff"/><g fill="#000"><path d="M100 66Q96.8 117.0 100 168Q103.2 117.0 100 66Z"/><path d="M86 70Q74.4 114.0 92 158Q79.6 114.0 86 70Z"/><path d="M114 70Q120.4 114.0 108 158Q125.6 114.0 114 70Z"/></g></mask><g fill="currentColor" mask="url(#mtt)"><ellipse cx="100" cy="39" rx="12.5" ry="14"/><path d="M100 56C130 56 144 78 144 103C144 132 124 156 100 181C76 156 56 132 56 103C56 78 70 56 100 56Z"/><path d="M68 82C52 66 30 66 12 98C11 104 15 107 21 103C35 95 50 95 66 101Z"/><path d="M132 82C148 66 170 66 188 98C189 104 185 107 179 103C165 95 150 95 134 101Z"/><path d="M77 148C65 149 57 158 58 169C59 173 63 174 67 170C71 164 77 160 84 157Z"/><path d="M123 148C135 149 143 158 142 169C141 173 137 174 133 170C129 164 123 160 116 157Z"/></g></symbol></defs></svg><main id="app"></main><script src="logic.js"></script><script>
+const APPV='v18';   // one place for the version label (Settings footer and log header)
 const $=document.getElementById('app'),LG=Logic,q=s=>$.querySelector(s);
 let sid=0,t_s=0,pers=false,st=(()=>{const raw=localStorage.getItem('bt1');try{const o=JSON.parse(raw||'null');return o&&typeof o=='object'&&o.day?o:null}catch(e){try{localStorage.setItem('bt1_bad',raw)}catch(e2){}return null}})()||LG.newState(),lang=localStorage.getItem('btl')||(navigator.language.startsWith('nl')?'nl':'en'),ac,wl,raf,run_=0,tm=[],cr=1,track='sc',scAdj=null;st.pb=st.pb||[];
 const vg=()=>localStorage.getItem('btv')||'f',th=()=>localStorage.getItem('btt')||'dark',mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -221,7 +222,7 @@ abt:['Our logo is a leatherback turtle, the deepest diving turtle on earth. It r
 pace:(i,o)=>`${i} s in, ${o} s out`,mins:m=>`${m} minutes`,lvlof:(c,n)=>`Level ${c} of ${n}`,hi:m=>`Highest reached: ${m}`,
 co2:'CO2 table',o2:'O2 table',fdmeta:m=>`8 rounds, about ${m} minutes`,needpb:'Measure your personal best',needpbs:'Freedive tables are based on your best relaxed breath-hold.',meas:'Measure PB',enter:'Enter PB',
 unlock:'O2 table unlocks after 10 successful CO2 sessions and 3 weeks of training.',sess:'sessions',weeks:'weeks',unlocked:'CO2 and O2 tables now alternate.',
-safe:'Lie down comfortably on solid ground, in a safe environment.',why:'Why this matters',wlt:'Your screen may turn off',wlb:'This phone does not let the app keep the screen awake. Voice cues can stop when the screen locks. Set the screen timeout longer than your session, then start.',pre1:(n,t)=>`Voice clips for offline use: ${n} of ${t}`,pre2:'Voice clips are ready for offline use',pre3:'Some voice clips could not be downloaded. Connect to the internet and try again.',adjust:'Adjust',adjusted:'Adjusted for this session',reset:'Use my level',
+safe:'Lie down comfortably on solid ground, in a safe environment.',why:'Why this matters',wlt:'Your screen may turn off',wlb:'This phone does not let the app keep the screen awake. Voice cues can stop when the screen locks. Set the screen timeout longer than your session, then start.',pre1:(n,t)=>`Voice clips for offline use: ${n} of ${t}`,pre2:'Voice clips are ready for offline use',pre3:'Some voice clips could not be downloaded. Connect to the internet and try again.',pre4:'You are offline and not all voice clips are on this phone yet. Sessions use the phone\'s own voice until you connect.',pause:'Pause',paused:'Paused',pausetxt:'The session continues where it stopped. Breathe calmly.',pauseauto:'Interrupted, for example by a call or another app. Your session is paused.',pausewait:'Still interrupted. Try again in a moment.',resume:'Resume',bkt:'Save a backup of your progress',bkb:'Your progress is stored only on this phone. If the app is deleted or the phone is reset, it is lost. Save a backup file every now and then.',bks:'Save backup',bkl:'Later',disc:'Quiet Blue is training support for breathing practice. It is not medical advice and does not replace training from a qualified instructor.',adjust:'Adjust',adjusted:'Adjusted for this session',reset:'Use my level',
 howlv:'How levels work',howlvt:'Each level is a session length and pace. Complete your level fully on two planned days in a row and you go up one level. Each planned day you miss takes you down one. Days off in your plan never count against you. Above level 15 the app asks you before sessions get longer.',
 setlvl:'Choose my level',plan:'Training plan',plant:'What do you want to train?',plans:'Choose one or both. You can change this later in Settings.',
 scd:'Slow breathing to train a calm air supply.',fdd:'Breath-hold tables for freediving.',
@@ -243,7 +244,7 @@ abt:['Ons logo is een lederschildpad, de diepst duikende schildpad ter wereld. H
 pace:(i,o)=>`${i} s in, ${o} s uit`,mins:m=>`${m} minuten`,lvlof:(c,n)=>`Niveau ${c} van ${n}`,hi:m=>`Hoogst bereikt: ${m}`,
 co2:'CO2-tabel',o2:'O2-tabel',fdmeta:m=>`8 rondes, ongeveer ${m} minuten`,needpb:'Meet je persoonlijk record',needpbs:'Freedive-tabellen zijn gebaseerd op je beste ontspannen hold.',meas:'PB meten',enter:'PB invoeren',
 unlock:'De O2-tabel komt vrij na 10 geslaagde CO2-sessies en 3 weken training.',sess:'sessies',weeks:'weken',unlocked:'CO2- en O2-tabellen wisselen nu af.',
-safe:'Ga comfortabel liggen op een stevige ondergrond, in een veilige omgeving.',why:'Waarom dit belangrijk is',wlt:'Je scherm kan uitgaan',wlb:'Deze telefoon laat de app het scherm niet aan houden. Stemcues kunnen stoppen als het scherm vergrendelt. Zet de schermtime-out langer dan je sessie en start dan.',pre1:(n,t)=>`Stemclips voor offline gebruik: ${n} van ${t}`,pre2:'Stemclips staan klaar voor offline gebruik',pre3:'Een paar stemclips konden niet worden gedownload. Maak verbinding met internet en probeer opnieuw.',adjust:'Aanpassen',adjusted:'Aangepast voor deze sessie',reset:'Mijn niveau gebruiken',
+safe:'Ga comfortabel liggen op een stevige ondergrond, in een veilige omgeving.',why:'Waarom dit belangrijk is',wlt:'Je scherm kan uitgaan',wlb:'Deze telefoon laat de app het scherm niet aan houden. Stemcues kunnen stoppen als het scherm vergrendelt. Zet de schermtime-out langer dan je sessie en start dan.',pre1:(n,t)=>`Stemclips voor offline gebruik: ${n} van ${t}`,pre2:'Stemclips staan klaar voor offline gebruik',pre3:'Een paar stemclips konden niet worden gedownload. Maak verbinding met internet en probeer opnieuw.',pre4:'Je bent offline en niet alle stemclips staan al op deze telefoon. Sessies gebruiken de stem van de telefoon tot je verbinding hebt.',pause:'Pauze',paused:'Gepauzeerd',pausetxt:'De sessie gaat verder waar hij stopte. Adem rustig.',pauseauto:'Onderbroken, bijvoorbeeld door een gesprek of andere app. Je sessie staat op pauze.',pausewait:'Nog steeds onderbroken. Probeer het zo opnieuw.',resume:'Hervatten',bkt:'Bewaar een back-up van je voortgang',bkb:'Je voortgang staat alleen op deze telefoon. Verwijder je de app of reset je de telefoon, dan is die weg. Bewaar af en toe een back-up.',bks:'Back-up opslaan',bkl:'Later',disc:'Quiet Blue ondersteunt je ademtraining. Het is geen medisch advies en vervangt geen training van een gekwalificeerde instructeur.',adjust:'Aanpassen',adjusted:'Aangepast voor deze sessie',reset:'Mijn niveau gebruiken',
 howlv:'Hoe niveaus werken',howlvt:'Elk niveau is een sessielengte en tempo. Rond je niveau helemaal af op twee geplande dagen achter elkaar en je gaat één niveau omhoog. Elke geplande dag die je mist, gaat er één af. Vrije dagen in je planning tellen nooit tegen je. Boven niveau 15 vraagt de app eerst of sessies langer mogen.',
 setlvl:'Mijn niveau kiezen',plan:'Trainingsplan',plant:'Wat wil je trainen?',plans:'Kies één of beide. Je kunt dit later wijzigen bij Instellingen.',
 scd:'Langzaam ademen voor een rustig luchtverbruik.',fdd:'Hold-tabellen voor freediving.',
@@ -273,7 +274,7 @@ let backFn=null,armed=false,SH=null;
 function arm(){if(!armed){history.pushState({b:1},'');armed=true}}
 addEventListener('popstate',()=>{armed=false;if(SH){SH._done(-1);if(backFn)arm();return}if(backFn)backFn();else history.back()});
 const goBack=()=>{if(armed)history.back();else if(backFn)backFn()};
-function view(h,o={}){const m=o.m||'';document.body.dataset.m=m;if(!IMM.includes(m))lv(0);backFn=o.back||null;if(backFn)arm();$.innerHTML=h;window.scrollTo(0,0);setMeta();bind($);const b=q('#bk');if(b)b.onclick=goBack}
+function view(h,o={}){const m=o.m||'';document.body.dataset.m=m;document.documentElement.lang=lang;if(!IMM.includes(m))lv(0);backFn=o.back||null;if(backFn)arm();$.innerHTML=h;window.scrollTo(0,0);setMeta();bind($);const b=q('#bk');if(b)b.onclick=goBack}
 function bind(r){r.querySelectorAll('.pick select').forEach(s=>{const vv=s.parentNode.querySelector('.v'),up=()=>{const o=s.options[s.selectedIndex];vv.textContent=o?o.text:''};up();s.addEventListener('change',up)});
  r.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>sheet({t:v('why'),b:safeList(),a:[{l:v('ok'),c:'p'}]}))}
 const hdr=(right='')=>`<header class=top><button class="ib l" id=bk aria-label="${t('back')}">${IC.back}</button>${right}</header>`;
@@ -328,13 +329,13 @@ function home(){if(!st.ob)return ob(0);LG.gaps(st,LG.add(LG.dk(),-1));save();app
   else lines.push(`<div class=line><span><b>${v('sc')}</b>, ${v('notpl').toLowerCase()}</span><button class=tl id=gsc>${v('train')}</button></div>`)}
  if(P_.fd){const p=st.pb[st.pb.length-1],R=fdRec(),f_=R.f_;
   if(!p)cards.push(`<div class=card><button class=hd id=hfd><span>${v('fd')}</span>${IC.chev}</button><p class=ttl>${v('needpb')}</p><p class=m>${v('needpbs')}</p><div class=btns><button class=p id=gms>${v('meas')}</button><button id=gen>${v('enter')}</button></div></div>`);
-  else if(f_.did.includes(today)){const e=sessOn(R.lk=='co2'?'o2':'co2',today).pop();cards.push(`<div class="card done"><button class=hd id=hfd><span>${v('fd')}</span>${IC.chev}</button><p class=ttl>${IC.check}${v('done')}</p><p class=m>${e?(e.track=='o2'?'O2':'CO2')+': '+f(e.ok?'sumok':'sumno'):''}</p></div>`)}
+  else if(f_.did.includes(today)){const e=sessOn(R.lk=='co2'?'o2':'co2',today).pop();cards.push(`<div class="card done"><button class=hd id=hfd><span>${v('fd')}</span>${IC.chev}</button><p class=ttl>${IC.check}${v('done')}</p><p class=m>${e?(e.track=='o2'?'O2':'CO2')+': '+f(e.ok?'sumok':'sumno'):''}</p><button class=tl id=gfd2>${v('again')}</button></div>`)}
   else if(fdPlanned(today))cards.push(`<div class=card><button class=hd id=hfd><span>${v('fd')}</span><span>PB ${mmss(p.s)}</span></button><p class=ttl>${v(R.rec)}</p><p class=m>${v('fdmeta')(fdMin(R.rec))}</p>${fdNotes()}<div class=btns><button class=p id=gfd>${v('start')}</button></div></div>`);
   else lines.push(`<div class=line><span><b>${v('fd')}</b>, ${v('notpl').toLowerCase()}</span><button class=tl id=gfd>${v('train')}</button></div>`)}
  view(`<div class=hero>${TT('bgt')}${WAVE}<div class=top style="position:relative;justify-content:flex-end"><button class="ib r" id=set aria-label="${t('m3')}">${IC.gear}</button></div><h1 class=brand>Quiet Blue</h1><p class=sub>${v('sub')}</p><p class=date>${new Date().toLocaleDateString(lang,{weekday:'long',day:'numeric',month:'long'})}</p></div>
- ${cards.join('')}${lines.join('')}<h2>${v('week')}</h2>${week()}<h2>${v('prog')}</h2><div class=list>${P_.sc?`<button class=row id=psc><span class=tt><b>${v('sc')}</b><small>${v('lvlof')(st.C,LG.L.length)}</small>${scale(st.C,st.LM,'mini')}</span>${IC.chev}</button>`:''}${P_.fd?progFd():''}</div>`);
+ ${cards.join('')}${lines.join('')}${bkNudge()}<h2>${v('week')}</h2>${week()}<h2>${v('prog')}</h2><div class=list>${P_.sc?`<button class=row id=psc><span class=tt><b>${v('sc')}</b><small>${v('lvlof')(st.C,LG.L.length)}</small>${scale(st.C,st.LM,'mini')}</span>${IC.chev}</button>`:''}${P_.fd?progFd():''}</div>`);
  const on=(id,fn)=>{const e=q('#'+id);if(e)e.onclick=fn};
- on('set',sett);on('hsc',scpage);on('psc',scpage);on('hfd',fdpage);on('pfd',fdpage);on('gsc',()=>scpre());on('gfd',()=>{const R=fdRec();fdpre(R.rec)});on('gms',()=>meas(home));on('gen',()=>enterPB(home))}
+ on('set',sett);on('hsc',scpage);on('psc',scpage);on('hfd',fdpage);on('pfd',fdpage);on('gsc',()=>scpre());on('gfd',()=>{const R=fdRec();fdpre(R.rec)});on('gms',()=>meas(home));on('gen',()=>enterPB(home));on('bks',()=>{exportBackup();home()});on('bkl',()=>{localStorage.setItem('btbkz',LG.dk());home()});on('gfd2',()=>{const R=fdRec(),f_=R.f_;fdpre(f_.td&&f_.td.d==LG.dk()?f_.td.t:R.rec)})}
 function progFd(){const p=st.pb[st.pb.length-1],f_=FD();return `<button class=row id=pfd><span class=tt><b>${v('fd')}</b><small>${p?`PB ${mmss(p.s)}, CO2 ${f_.pct}%, O2 ${f_.o2top}%`:v('nopb')}</small></span>${IC.chev}</button>`}
 function week(){const today=LG.dk(),s0=LG.add(today,-((LG.wday(today)+6)%7)),ks=Array.from({length:7},(_,i)=>LG.add(s0,i)),f_=FD(),P_=PL(),wd=f('wd');
  const scDone=new Set(getlog().filter(e=>e.k=='session'&&e.track=='scuba'&&e.out=='o_fin').map(e=>LG.dk(new Date(e.t))));
@@ -414,17 +415,17 @@ function scpre(back=home){track='sc';const T_=scToday(),a=LG.P[T_.p];
 
 /* ---------- freedive ---------- */
 function fdpage(){track='fd';const p=st.pb[st.pb.length-1],R=fdRec(),f_=R.f_,lg=getlog();
- const ser=tr=>lg.filter(e=>e.k=='session'&&e.track==tr&&e.out=='o_fin'&&e.pct).map(e=>({k:LG.dk(new Date(e.t)),y:e.pct})).filter((x,i,a)=>!a[i+1]||a[i+1].k!=x.k);
+ const dn=f_.did.includes(LG.dk()),tbD=f_.td&&f_.td.d==LG.dk()?f_.td.t:R.rec,eD=dn?sessOn(tbD,LG.dk()).pop():null,ser=tr=>lg.filter(e=>e.k=='session'&&e.track==tr&&e.out=='o_fin'&&e.pct).map(e=>({k:LG.dk(new Date(e.t)),y:e.pct})).filter((x,i,a)=>!a[i+1]||a[i+1].k!=x.k);
  view(`${hdr()}<h1>${v('fd')}</h1>
  <div>${p?`<div class=pbv>${mmss(p.s)}</div><p class=m>${v('pbset')}, ${v('measured')(fmtD(p.d)).toLowerCase()}</p>`:`<h3>${v('nopb')}</h3><p class=m>${v('needpbs')}</p>`}
  <div style="display:flex;gap:1.4rem"><button class=tl id=ms>${p?v('again2'):v('meas')}</button><button class=tl id=en>${v('enter')}</button></div></div>
- ${p?`<div class=card><div class=hd><span>${v('today')}</span><span>${f_.did.includes(LG.dk())?v('done'):''}</span></div><p class=ttl>${v(R.rec)}</p><p class=m>${v('fdmeta')(fdMin(R.rec))}</p><div class=kv style="margin-top:.4rem"><span>CO2</span><b>${f_.pct}%</b></div><div class=kv><span>O2</span><b>${f_.o2top}%</b></div>${fdNotes()}<button class=tl id=adj>${v('adjust')}</button></div>
+ ${p?`<div class="card${dn?' done':''}"><div class=hd><span>${v('today')}</span><span></span></div>${dn?`<p class=ttl>${IC.check}${v('done')}</p><p class=m>${eD?(eD.track=='o2'?'O2':'CO2')+': '+f(eD.ok?'sumok':'sumno'):''}</p>`:`<p class=ttl>${v(R.rec)}</p><p class=m>${v('fdmeta')(fdMin(R.rec))}</p>`}<div class=kv style="margin-top:.4rem"><span>CO2</span><b>${f_.pct}%</b></div><div class=kv><span>O2</span><b>${f_.o2top}%</b></div>${fdNotes()}<div style="display:flex;gap:1.4rem"><button class=tl id=adj>${v('adjust')}</button>${dn?`<button class=tl id=ag>${v('again')}</button>`:''}</div></div>
  <div>${R.gate?`<p class=nt>${v('unlocked')}</p>`:`<p class=m>${v('unlock')}</p><div class=pbar><i style="width:${Math.min(100,f_.succ*10)}%"></i></div><div class=kv><span>${Math.min(f_.succ,10)} ${v('of')} 10 ${v('sess')}</span><span>${Math.min(R.wk,3)} ${v('of')} 3 ${v('weeks')}</span></div>`}</div>`:''}
  <h2>${v('hist')}</h2><div class=chw><p>${v('chpb')}</p>${chart(st.pb.map(x=>({k:x.d,y:x.s})).filter((x,i,a)=>!a[i+1]||a[i+1].k!=x.k),{fy:mmss,label:v('chpb')})}</div>
  ${ser('co2').length>1?`<div class=chw><p>${v('chco2')}</p>${chart(ser('co2'),{step:true,fy:y=>y+'%',label:v('chco2')})}</div>`:''}${ser('o2').length>1?`<div class=chw><p>${v('cho2')}</p>${chart(ser('o2'),{step:true,fy:y=>y+'%',label:v('cho2')})}</div>`:''}
  <h2>${v('fddays')}</h2>${daysBlock(false,true,false)}
- <div class=sp></div><div class=bar>${p?`<button class=p id=go>${v('start')}: ${v(R.rec)}</button>`:`<button class=p id=go>${v('meas')}</button>`}</div>`,{back:home});
- bindDays();q('#ms').onclick=()=>meas(fdpage);q('#en').onclick=()=>enterPB(fdpage);q('#go').onclick=()=>p?fdpre(R.rec,fdpage):meas(fdpage);
+ <div class=sp></div><div class=bar>${p?(dn?'':`<button class=p id=go>${v('start')}: ${v(R.rec)}</button>`):`<button class=p id=go>${v('meas')}</button>`}</div>`,{back:home});
+ bindDays();q('#ms').onclick=()=>meas(fdpage);q('#en').onclick=()=>enterPB(fdpage);if(q('#go'))q('#go').onclick=()=>p?fdpre(R.rec,fdpage):meas(fdpage);if(q('#ag'))q('#ag').onclick=()=>fdpre(tbD,fdpage);
  if(p)q('#adj').onclick=async()=>{const sel=(id,a,cur)=>`<select id=${id}>${[0,1,2,3,4,5,6,7,8].map(i=>{const x=a+i*2.5;return `<option value=${x} ${x==cur?'selected':''}>${x}%</option>`}).join('')}</select>`;
   const r=await sheet({t:v('adjust'),b:`<div class=list>${pick(f('stl'),sel('pc',50,f_.pct))}${pick(f('stl2'),sel('po',60,f_.o2top))}</div>`,a:[{l:v('save'),c:'p'},{l:v('cancel')}],get:d=>[+d.querySelector('#pc').value,+d.querySelector('#po').value]});
   if(r.i!=0)return;const [c,o]=r.val;if((c>f_.pct||o>f_.o2top)&&!(await ask2(f('stw'),v('save'))))return;
@@ -447,9 +448,14 @@ function meas(after){let t0,iv;view(`${hdr()}<h1>${t('meas')}</h1><p class=lead>
  else{clearInterval(iv);const s=Math.floor((Date.now()-t0)/1000);view(`<div class=sp></div><p class="m c">${t('pb')}</p><div class="big c">${mmss(s)}</div><div class=sp></div><div class=btns><button class=p id=u>${t('use')}</button><button id=d>${t('disc')}</button></div>`,{back:after});q('#u').onclick=async()=>{await savePB(s);after()};q('#d').onclick=after}}}
 
 /* ---------- settings ---------- */
-const soundRows=()=>`<p class=m id=pre style="margin:0 0 .6rem"></p><div class=set><span>${t('vc')}</span>${seg('svc',[['f',t('vf')],['m',t('vm')]],vg())}</div><div class=set><span>${t('lg')}</span>${seg('slg',[['nl','NL'],['en','EN']],lang)}</div>`;
+const soundRows=()=>`<p class=m id=pre role=status style="margin:0 0 .6rem"></p><div class=set><span>${t('vc')}</span>${seg('svc',[['f',t('vf')],['m',t('vm')]],vg())}</div><div class=set><span>${t('lg')}</span>${seg('slg',[['nl','NL'],['en','EN']],lang)}</div>`;
 function bindSound(re){preSt();segOn('svc',x=>{localStorage.setItem('btv',x);preload()});segOn('slg',x=>{lang=x;localStorage.setItem('btl',x);re();preload()});
  ['f','m'].forEach((g,i)=>fetch('audio/'+lang+'_'+g+'/intro_0.mp3',{method:'HEAD'}).then(r=>{const b=q('#svc')&&q('#svc').querySelectorAll('button')[i];if(r.status==404&&b){b.disabled=true;b.title=t('na')}}).catch(()=>{}))}
+function exportBackup(){alog('backup',{act:'export'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'breath',v:6,st,lang,th:th(),vg:vg(),log:getlog(),ci:localStorage.getItem('btci'),sy:localStorage.getItem('btsy'),vib:localStorage.getItem('btvib')})],{type:'application/json'}));a.download='quietblue-backup-'+LG.dk()+'.json';a.click();localStorage.setItem('btbk',LG.dk())}
+// reminder: progress lives only on this phone; shown on home when 30 days have passed without a backup (snooze 14 days)
+function bkNudge(){const today=LG.dk();if(!(st.last||st.pb.length||st.fd))return'';let b=localStorage.getItem('btbk')||st.obd||localStorage.getItem('btbk0');if(!b){localStorage.setItem('btbk0',today);return''}
+const z=localStorage.getItem('btbkz'),dd=x=>(new Date(today)-new Date(x))/864e5;if(dd(b)<30||(z&&dd(z)<14))return'';
+return `<div class=nt role=note><b>${v('bkt')}</b><br>${v('bkb')}<div style="display:flex;gap:1.4rem"><button class=tl id=bks>${v('bks')}</button><button class=tl id=bkl>${v('bkl')}</button></div></div>`}
 function sett(){const P_=PL(),l=st.pb[st.pb.length-1],sdn=[v('sc'),v('fd')].filter((_,i)=>[P_.sc,P_.fd][i]).join(', ');
  view(`${hdr()}<h1>${t('m3')}</h1>
  <h2>${v('gtrain')}</h2><div class=list><button class=row id=pl><span class=tt><b>${v('plan')}</b><small>${sdn}</small></span>${IC.chev}</button>${P_.fd?`<button class=row id=pb><span class=tt><b>${v('pbset')}</b><small>${l?mmss(l.s):v('nopb')}</small></span>${IC.chev}</button>`:''}</div>
@@ -462,12 +468,12 @@ function sett(){const P_=PL(),l=st.pb[st.pb.length-1],sdn=[v('sc'),v('fd')].filt
  q('#pl').onclick=plan;if(q('#pb'))q('#pb').onclick=fdpage;
  if(P_.fd){togOn('tci',n=>localStorage.setItem('btci',n?'1':'0'));togOn('tsy',async n=>{if(n&&!(await ask2(f('syc'),f('on'))))return false;localStorage.setItem('btsy',n?'1':'0')})}
  bindSound(sett);segOn('sth',x=>{localStorage.setItem('btt',x);applyTh()});if(q('#vbt'))q('#vbt').onclick=()=>{if(navigator.vibrate)navigator.vibrate(VB.test)};if(q('#tvb'))togOn('tvb',n=>{localStorage.setItem('btvib',n?'1':'0');if(n)vib(VB.test)});q('#lgb').onclick=logscr;q('#abt').onclick=about;
- q('#ex').onclick=()=>{alog('backup',{act:'export'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'breath',v:6,st,lang,th:th(),vg:vg(),log:getlog(),ci:localStorage.getItem('btci'),sy:localStorage.getItem('btsy'),vib:localStorage.getItem('btvib')})],{type:'application/json'}));a.download='quietblue-backup-'+LG.dk()+'.json';a.click()};
+ q('#ex').onclick=exportBackup;
  q('#imb').onclick=()=>q('#im').click();
  q('#im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!='breath'||!d.st||typeof d.st!='object'||!d.st.day||typeof d.st.C!='number')throw 0;if(!(await ask2(t('imc'),t('im'))))return;
  if(!d.st.ob)d.st.ob=1;localStorage.setItem('bt1',JSON.stringify(d.st));localStorage.setItem('btl',d.lang||lang);localStorage.setItem('btt',d.th||'dark');localStorage.setItem('btv',d.vg||'f');localStorage.setItem('btlog',JSON.stringify(d.log||[]));if(d.ci)localStorage.setItem('btci',d.ci);if(d.sy)localStorage.setItem('btsy',d.sy);if(d.vib)localStorage.setItem('btvib',d.vib);alog('backup',{act:'import'});location.reload()}catch(x){note(t('imerr'))}}}
 function about(){view(`${hdr()}${TT('ablogo')}<div><h1>Quiet Blue</h1><p class=sub style="margin-top:.2rem">${v('sub')}</p></div><div class="about btns" style="gap:1rem">
- ${v('abq').map(p=>`<p>${p}</p>`).join('')}<h2>${v('sub')}</h2>${v('abb').map(p=>`<p>${p}</p>`).join('')}<h2>${v('htt')}</h2>${v('abt').map(p=>`<p>${p}</p>`).join('')}</div><p class="m c" style="margin-top:1rem">Quiet Blue, app ${APPV}</p>`,{back:sett})}
+ ${v('abq').map(p=>`<p>${p}</p>`).join('')}<h2>${v('sub')}</h2>${v('abb').map(p=>`<p>${p}</p>`).join('')}<h2>${v('htt')}</h2>${v('abt').map(p=>`<p>${p}</p>`).join('')}<p class=m>${v('disc')}</p></div><p class="m c" style="margin-top:1rem">Quiet Blue, app ${APPV}</p>`,{back:sett})}
 function fmt(e){const d=new Date(e.t),ts=d.toLocaleDateString(lang,{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'}),c=e.codes&&e.codes.length?' · '+e.codes.join(' '):'';
 if(e.k=='session'&&(e.track=='co2'||e.track=='o2'))return ts+' · '+(e.track=='o2'?'O2':'CO2')+' · PB '+mmss(e.pb)+' · '+e.pct+'% · '+e.voice+' · '+e.src+' · '+t(e.out||'o_run')+(e.el!=null?' ('+mmss(e.el)+')':'')+(e.ok!=null?' · '+f(e.ok?'sumok':'sumno'):'')+(e.r?' · '+e.r.map(x=>mmss(x[3])+'/'+mmss(x[2])).join(' '):'')+(e.sym?' · !':'')+c+(e.miss?' · '+e.miss:'')+(e.err?' · '+e.err:'');
 if(e.k=='session')return ts+' · Scuba · '+e.len+' min · '+e.pace+' · '+e.voice+' · '+e.src+' · '+t(e.out||'o_run')+(e.el!=null?' ('+mmss(e.el)+')':'')+(e.kept?' · '+t(e.kept):'')+c+(e.miss?' · '+e.miss:'')+(e.err?' · '+e.err:'');
@@ -485,10 +491,18 @@ function tn(at,f){const o=ac.createOscillator(),g=ac.createGain();o.frequency.va
 function sp(x,done){const u=new SpeechSynthesisUtterance(x);u.lang=lang=='nl'?'nl-NL':'en-US';u.rate=.85;u.pitch=.95;
 const vv=speechSynthesis.getVoices().filter(y=>y.lang.toLowerCase().startsWith(lang));u.voice=vv.find(y=>/female|natural|neural/i.test(y.name))||vv[0]||null;
 if(done){let f=0;const g=()=>{if(!f){f=1;done()}};u.onend=g;tm.push(setTimeout(g,45000))}speechSynthesis.speak(u)}
+let PZ=null;   // set while the screen can be paused: scuba sessions and freedive rests (never a hold)
+function watchAc(){ac.onstatechange=()=>{if(run_&&PZ&&!PZ.on&&(ac.state=='suspended'||ac.state=='interrupted'))pauseSess(true)}}
+function pauseSess(auto){if(!PZ||PZ.on||!run_)return;const z=PZ;z.on=1;z.pause();const e0=getlog().find(x=>x.i===sid);alogu(sid,{paused:((e0&&e0.paused)||0)+1});
+ const o=document.createElement('div');o.className='pzo';o.setAttribute('role','alertdialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',v('paused'));
+ o.innerHTML=`<div class=sp></div><h2 style="margin:0">${v('paused')}</h2><p class=m role=status id=pzt>${auto?v('pauseauto'):v('pausetxt')}</p><div class=sp></div><div class=btns><button class=p id=pzr>${v('resume')}</button><button class=stopx id=pzs>${v('stopy')}</button></div>`;document.body.appendChild(o);
+ o.querySelector('#pzr').onclick=async()=>{try{await ac.resume()}catch(e){}if(ac.state=='running'){o.remove();z.on=0;z.resume()}else o.querySelector('#pzt').textContent=v('pausewait')};
+ o.querySelector('#pzs').onclick=()=>{o.remove();alogu(sid,{out:'o_stop',el:Math.round((Date.now()-t_s)/1000)});stopAll();track=='fd'?fdpage():scpage()};
+ o.querySelector('#pzr').focus()}
 const say=(x,ms)=>tm.push(setTimeout(()=>run_&&sp(x),ms));
 async function wlock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){alogu(sid,{},['W202'])}}
 document.addEventListener('visibilitychange',()=>{if(run_&&document.visibilityState=='visible')wlock()});
-function stopAll(){run_=0;fdTap=null;cancelAnimationFrame(raf);tm.forEach(clearTimeout);tm=[];speechSynthesis.cancel();if(ac&&ac.state!='closed')ac.close().catch(()=>{});wl&&wl.release()}
+function stopAll(){run_=0;PZ=null;document.querySelectorAll('.pzo').forEach(e=>e.remove());fdTap=null;cancelAnimationFrame(raf);tm.forEach(clearTimeout);tm=[];speechSynthesis.cancel();if(ac&&ac.state!='closed')ac.close().catch(()=>{});wl&&wl.release()}
 // the phone's back button during a session asks first; the Stop button stops at once
 async function askStop(){if(await sheet({t:v('stopq'),b:`<p>${v('stops')}</p>`,a:[{l:v('stopn'),c:'p'},{l:v('stopy')}]})==1){alogu(sid,{out:'o_stop',el:Math.round((Date.now()-t_s)/1000)});stopAll();track=='fd'?fdpage():scpage()}}
 const cache={};
@@ -507,15 +521,15 @@ if(gm)gm.style.top=Math.min(1,Math.max(0,n)/end)*100+'%';
 if(rm)rm.textContent=mmss(Math.max(0,Math.ceil(end-Math.max(0,n))));
 raf=requestAnimationFrame(fr)})()}
 async function run(len,p){track='sc';run_=1;t_s=Date.now();sid=alog('session',{track:'scuba',len,pace:LG.P[p].join('/'),lvl:st.C,voice:lang+'_'+vg(),src:'?'});
-try{ac=new AudioContext();await ac.resume()}catch(e){run_=0;alogu(sid,{out:'o_err'},['E104']);return scpage()}
+try{ac=new AudioContext();await ac.resume();watchAc()}catch(e){run_=0;alogu(sid,{out:'o_err'},['E104']);return scpage()}
 wlock();const pl=LG.plan(len,p),a=LG.P[p],w=Math.min(p*30,len*30),z=pl[pl.length-1],end=z.t+z.i+z.o;
-view(`<div class=imm><p class=clock><b id=rm>${mmss(len*60)}</b><small>${v('left')}</small></p><div class=sp></div><p class="m rdy" id=rd>${t('ready')}</p><div class=phase id=ph></div><div class=secs id=phs></div><div class=sp></div><div class=btns><button class=stopx id=x>${v('stopy')}</button></div></div>${gauge(len,0,0)}`,{m:'sess',back:askStop});lv(.1);
+view(`<div class=imm><p class=clock><b id=rm role=timer aria-live=off>${mmss(Math.ceil(end))}</b><small>${v('left')}</small></p><div class=sp></div><p class="m rdy" id=rd>${t('ready')}</p><div class=phase id=ph></div><div class=secs id=phs></div><div class=sp></div><div class=btns><button id=pzb hidden>${v('pause')}</button><button class=stopx id=x>${v('stopy')}</button></div></div>${gauge(len,0,0)}`,{m:'sess',back:askStop});lv(.1);
 q('#x').onclick=()=>{alogu(sid,{out:'o_stop',el:Math.round((Date.now()-t_s)/1000)});stopAll();scpage()};
 const ids=['intro_'+p,...(p?['warmup','target']:[]),'ready','n3','n2','n1','end','praise_1','praise_2','praise_3',...Array.from({length:Math.floor(len)},(_,i)=>'min_'+(i+1))],B={};
 await Promise.all(ids.map(async id=>B[id]=await clip(id)));if(!run_)return;
 const miss=ids.filter(id=>!B[id]);
 if(miss.length){const e=cerr[miss[0]]||'',c=/404/.test(e)?'E101':/^decode/.test(e)?'E103':'E102';alogu(sid,{src:'phone',miss:miss[0]+(miss.length>1?' +'+(miss.length-1):''),err:e},[c,'W201']);return runTTS(pl,len,p,w,end,a)}   // a clip is missing: use the phone voice
-alogu(sid,{src:'clips'});
+alogu(sid,{src:'clips'});PZ={pause:()=>ac.suspend(),resume(){}};q('#pzb').hidden=false;q('#pzb').onclick=()=>pauseSess(false);
 let at=ac.currentTime+.4;['intro_'+p,...(p?['warmup']:[]),'ready'].forEach(id=>{play(B[id],at);at+=B[id].duration+.3});
 ['n3','n2','n1'].forEach((id,i)=>play(B[id],at+i));const t0=at+3;tones(pl,t0);
 if(p)play(B.target,t0+w+.5);
@@ -537,22 +551,25 @@ const f=k=>F[lang][k],ci=()=>localStorage.getItem('btci')!='0',sy=()=>localStora
 let fdTap=null;
 // ---- all voice clips of the chosen language and voice are stored on the phone, so sessions work offline
 const CLIPS=[...LG.CLIPS_SC,...Object.keys(FC)],preS={n:0,t:CLIPS.length,bad:0,run:0,ok:0};
-function preSt(){const e=q('#pre');if(!e)return;e.textContent=preS.run?v('pre1')(preS.n,preS.t):preS.bad?v('pre3'):preS.ok?v('pre2'):''}
-async function preload(){if(preS.run||!('caches' in window)||navigator.onLine===false)return;const key=lang+'_'+vg(),ids=CLIPS.slice();preS.run=1;preS.n=0;preS.bad=0;preSt();
- try{const c=await caches.open('bt-audio');const work=async()=>{while(ids.length){const u='audio/'+key+'/'+ids.shift()+'.mp3';try{if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r);else preS.bad++}}catch(e){preS.bad++}preS.n++;preSt()}};await Promise.all([work(),work(),work(),work()])}catch(e){preS.bad++}
+function preSt(){const e=q('#pre');if(!e)return;e.textContent=preS.run?v('pre1')(preS.n,preS.t):preS.bad?v(preS.off?'pre4':'pre3'):preS.ok?v('pre2'):''}
+async function preload(){if(preS.run||!('caches' in window))return;const key=lang+'_'+vg(),ids=CLIPS.slice();preS.off=navigator.onLine===false;preS.run=1;preS.n=0;preS.bad=0;preSt();
+ try{const c=await caches.open('bt-audio');const work=async()=>{while(ids.length){const u='audio/'+key+'/'+ids.shift()+'.mp3';try{if(!(await c.match(u))){if(preS.off)throw 0;const r=await fetch(u);if(r.ok)await c.put(u,r);else preS.bad++}}catch(e){preS.bad++}preS.n++;preSt()}};await Promise.all([work(),work(),work(),work()])}catch(e){preS.bad++}
  preS.run=0;preS.ok=!preS.bad;preSt();if(key!=lang+'_'+vg())preload()}
 const wait=ms=>new Promise(r=>tm.push(setTimeout(r,ms))),scr=(h,m)=>view(h,{m,back:run_?askStop:null});
 function ask(txt,labs){return new Promise(r=>{scr(`<div class=sp></div><p class=q>${txt}</p><div class=sp></div><div class=btns>`+labs.map((l,i)=>`<button ${i?'':'class=p'} data-i=${i}>${l}</button>`).join('')+`</div>`,'ask');$.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>r(+b.dataset.i))})}
 // rest: the water rises towards the hold; in the last seconds a button starts the hold early
-function frest(s,rest,say_){return new Promise(res=>{const t0=Date.now();let d=0,iv;
-scr(`<div class=imm><p class="clock m">${v('round')} ${s} ${v('of')} 8</p><div class=sp></div><div class=big id=tm>${mmss(rest)}</div><p class=what>${f('rest')}</p><div class=sp></div><div class=btns><button class=p id=now hidden>${v('startnow')}</button><button class=stopx id=ab>${v('stopy')}</button></div></div>${gauge(8,s-1,(s-1)/8)}`,'rest');lv(.08);
-q('#ab').onclick=()=>{d=1;clearInterval(iv);alogu(sid,{out:'o_stop',el:Math.round((Date.now()-t_s)/1000)});stopAll();fdpage()};
-const go=()=>{if(d)return;d=1;clearInterval(iv);tn(ac.currentTime,880);res()};q('#now').onclick=go;
-const at=(ms,fn)=>tm.push(setTimeout(()=>{if(run_&&!d)fn()},ms));
-at(0,()=>say_('f_round_'+s));if(rest>=60)at(4000,()=>say_(s==1?'f_breatheup':'f_rest'));
-if(rest>=45)at((rest-30)*1000,()=>say_('f_30'));if(rest>=20)at((rest-10)*1000,()=>say_('f_10'));
-at((rest-6)*1000,()=>say_('f_in'));at((rest-2)*1000,()=>say_('f_almost'));at(rest*1000,()=>{say_('f_hold');go()});
-iv=setInterval(()=>{const l=Math.max(0,rest-(Date.now()-t0)/1000),e=q('#tm'),h=q('#now');if(e){e.textContent=mmss(Math.ceil(l));lv((.08+.8*(1-l/rest)).toFixed(3))}if(h)h.hidden=l>6},250)})}
+function frest(s,rest,say_){return new Promise(res=>{let d=0,iv,el=0,t0=0,ct=[];
+scr(`<div class=imm><p class="clock m">${v('round')} ${s} ${v('of')} 8</p><div class=sp></div><div class=big id=tm>${mmss(rest)}</div><p class=what>${f('rest')}</p><div class=sp></div><div class=btns><button class=p id=now hidden>${v('startnow')}</button><button id=pzb>${v('pause')}</button><button class=stopx id=ab>${v('stopy')}</button></div></div>${gauge(8,s-1,(s-1)/8)}`,'rest');lv(.08);
+const over=()=>{d=1;clearInterval(iv);ct.forEach(clearTimeout);PZ=null};
+q('#ab').onclick=()=>{over();alogu(sid,{out:'o_stop',el:Math.round((Date.now()-t_s)/1000)});stopAll();fdpage()};
+const go=()=>{if(d)return;over();tn(ac.currentTime,880);res()};q('#now').onclick=go;
+const cues=[[0,()=>say_('f_round_'+s)]];if(rest>=60)cues.push([4000,()=>say_(s==1?'f_breatheup':'f_rest')]);
+if(rest>=45)cues.push([(rest-30)*1000,()=>say_('f_30')]);if(rest>=20)cues.push([(rest-10)*1000,()=>say_('f_10')]);
+cues.push([(rest-6)*1000,()=>say_('f_in')],[(rest-2)*1000,()=>say_('f_almost')],[rest*1000,()=>{say_('f_hold');go()}]);
+const tick=()=>{const l=Math.max(0,rest-(Date.now()-t0)/1000),e=q('#tm'),h=q('#now');if(e){e.textContent=mmss(Math.ceil(l));lv((.08+.8*(1-l/rest)).toFixed(3))}if(h)h.hidden=l>6};
+const arm=()=>{t0=Date.now()-el;ct=[];cues.forEach(([ms,fn])=>{if(ms>=el){const id=setTimeout(()=>{if(run_&&!d)fn()},ms-el);ct.push(id);tm.push(id)}});iv=setInterval(tick,250)};
+PZ={pause(){el=Date.now()-t0;clearInterval(iv);ct.forEach(clearTimeout);ct=[]},resume(){arm()}};q('#pzb').onclick=()=>pauseSess(false);
+arm()})}
 // hold: fully under, the water drains as the hold runs out; a large Stop button ends it early
 function fhold(H,say_){return new Promise(res=>{const t0=Date.now();let d=0,iv;
 scr(`<div class=imm><p class="clock m">${v('round')} ${cr} ${v('of')} 8</p><div class=sp></div><div class=big id=tm>${mmss(H)}</div><p class=what>${f('hold')}</p><div class=sp></div><div class=btns><button class=stopx id=sh>${v('stophold')}</button></div></div>${gauge(8,cr-1,(cr-.5)/8)}`,'hold');lv(1);vib(VB.hold);
@@ -565,13 +582,13 @@ iv=setInterval(()=>{const l=Math.max(0,H-(Date.now()-t0)/1000),e=q('#tm');if(e){
 function checkin(){return new Promise(res=>{let d=0,al,iv;scr(`<div class=sp></div><button class="p cib" id=ci>${f('cik')}</button><p class="m c" id=cw></p><div class=sp></div>`,'ask');const c0=Date.now();
 iv=setInterval(()=>{const e=q('#cw');if(e&&!al)e.textContent=f('cin').replace('{s}',Math.max(0,15-Math.floor((Date.now()-c0)/1000)))},250);
 const fin_=ok=>{if(d)return;d=1;clearInterval(al);clearInterval(iv);res(ok)};q('#ci').onclick=()=>fin_(true);
-tm.push(setTimeout(()=>{if(d)return;q('#cw').textContent=f('ciw');al=setInterval(()=>{tn(ac.currentTime,980);vib(VB.alarm)},500);q('#ci').onclick=()=>fin_(false)},15000))})}
+tm.push(setTimeout(()=>{if(d)return;q('#cw').setAttribute('role','alert');q('#cw').textContent=f('ciw');al=setInterval(()=>{tn(ac.currentTime,980);vib(VB.alarm)},500);q('#ci').onclick=()=>fin_(false)},15000))})}
 async function fdrun(tb){track='fd';const f_=st.fd=LG.fdFix(st.fd),p=st.pb[st.pb.length-1],o2=tb=='o2';if(!p)return fdpage();const pb=p.s,today=LG.dk(),lk0=LG.fdLocked(f_,today);if(lk0==tb){await ask(f('lock1').replace('{x}',tb=='o2'?'CO2':'O2').replace('{y}',o2?'O2':'CO2'),[f('done')]);return fdpage()}
 let r=LG.fdStart(f_,today);
 if(r.rePB){if(await ask(f('m6'),[f('m6a'),f('m6b')])==0)return meas(fdpage);r={n:r.n,d:-5}}
-LG.fdApply(f_,r,today);save();const hf=i=>o2?LG.o2Hold(pb,f_.o2top,i):Math.round(pb*f_.pct/100),vk=lang+'_'+vg();
+LG.fdApply(f_,r,today);save();const vk=lang+'_'+vg();
 run_=1;t_s=Date.now();sid=alog('session',{track:tb,pb,pct:o2?f_.o2top:f_.pct,voice:vk,src:'?',missed:r.n});
-try{ac=new AudioContext();await ac.resume()}catch(e){run_=0;alogu(sid,{out:'o_err'},['E104']);return fdpage()}
+try{ac=new AudioContext();await ac.resume();watchAc()}catch(e){run_=0;alogu(sid,{out:'o_err'},['E104']);return fdpage()}
 wlock();scr(`<div class=sp></div><p class="m c">${t('ready')}</p><div class=sp></div>`,'load');lv(.08);
 const st_=o2?'f_start_o2':'f_start',ids=Object.keys(FC).filter(id=>id!=(o2?'f_start':'f_start_o2')),B={};await Promise.all(ids.map(async id=>B[id]=await clip(id)));if(!run_)return;
 const ms=ids.filter(id=>!B[id]),cl=!ms.length;
@@ -584,27 +601,26 @@ else if(busy>now){if(busy-now>8)return;at=busy}                                 
 const b=B[id],src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(at);live.push(src);
 src.onended=()=>{const i=live.indexOf(src);if(i>=0)live.splice(i,1)};busy=at+b.duration+.3};
 say_(st_);await wait(cl?B[st_].duration*1000+700:7000);
-let ptr=1,miss=0,last=0,down=false,retried=false,pbre=false,acts=[],tgs=[],rows=[],out='o_fin';
-for(let s=1;s<=8&&run_;s++){cr=s;const rest=o2?120:LG.co2Rest(ptr),H=down&&last?last:hf(ptr);await frest(s,rest,say_);if(!run_)return;
+const Q=LG.fdSess(tb,pb,f_);let acts=[],tgs=[],rows=[],out='o_fin';
+for(let s=1;s<=8&&run_;s++){cr=s;const rest=LG.fdRestFor(Q),H=LG.fdHoldFor(Q);await frest(s,rest,say_);if(!run_)return;
 const a=await fhold(H,say_);if(!run_)return;tn(ac.currentTime,660);vib(VB.end);say_('f_end');
-const bad=a<H*.9;acts.push(a);tgs.push(H);rows.push([ptr,rest,H,a]);if(!f_.td||f_.td.d!=today){f_.td={d:today,t:tb};save()}
-if(bad){miss++;if(o2){if(ptr==1){if(retried)pbre=true;retried=true}else down=true}}      // O2: step down to the last successful hold; first hold: one retry
-else if(!o2)ptr++;else if(down)down=false;else{ptr++;last=H}
+const pt=Q.ptr,bad=LG.fdAfter(Q,H,a);acts.push(a);tgs.push(H);rows.push([pt,rest,H,a]);if(!f_.td||f_.td.d!=today){f_.td={d:today,t:tb};save()}
 if(ci()&&!(await checkin())){out='o_err';alogu(sid,{},['E301']);break}
-if(pbre)break;
-if(bad){if(await ask(f('misq'),[f('cont'),f('stp')])==1){out='o_stop';break}if(miss>=6)break}}
-stopAll();const el=Math.round((Date.now()-t_s)/1000);let ok=out=='o_fin'&&miss==0&&ptr==9,sym=false,msg='';
+if(Q.pbre)break;
+if(bad){if(await ask(f('misq'),[f('cont'),f('stp')])==1){out='o_stop';break}if(Q.miss>=6)break}}
+stopAll();const el=Math.round((Date.now()-t_s)/1000);let ok=LG.fdOk(Q,out),sym=false,msg='';
 if(out=='o_fin'&&sy()){sym=(await ask(f('sym'),[f('no'),f('yes')]))==1;if(sym){ok=false;await ask(f('d3'),[f('done')])}}
 if(out=='o_fin'){const sa=acts.reduce((x,y)=>x+y,0),sh=tgs.reduce((x,y)=>x+y,0),res=LG.fdFinish(f_,{today,table:tb,success:ok,noRise:r.noRise});msg=f(ok?'sumok':'sumno');
 if(res=='auto'){const np=Math.round(pb*sa/sh);if(np<pb){st.pb.push({d:today,s:np,auto:true});alog('pb',{sec:np,auto:true});msg+='. '+f('pbauto')+' '+mmss(np)}f_.failStreak=0}
 else if(res=='prompt')msg+='. '+f('pbre');
-if(pbre)msg+='. '+f('pbre1');msg+='. '+(o2?'O2 '+f_.o2top:f('lv')+' '+f_.pct)+'%'}else msg=t(out);
+if(Q.pbre)msg+='. '+f('pbre1');msg+='. '+(o2?'O2 '+f_.o2top:f('lv')+' '+f_.pct)+'%'}else msg=t(out);
 alogu(sid,{out,el,ok,r:rows,sym:sym||undefined});save();await ask(msg,[f('done')]);home()}
 (()=>{const s=document.createElement('div');s.className='sea';s.setAttribute('aria-hidden','true');s.innerHTML=WAVE;document.body.prepend(s)})();
 // people who used an earlier version skip the first-run setup; their plan follows what they already trained
 if(!st.ob&&(st.last||st.pb.length||st.fd)){const sc=!!st.last,fd=!!(st.fd||st.pb.length);st.plan={sc:sc||!fd,fd};st.ob=1;st.ack=1;save()}
 navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(x=>pers=x);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+addEventListener('online',()=>preload());
 home();
 preload();
 </script></body></html>
