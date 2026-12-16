@@ -55,6 +55,16 @@ function fdFinish(f,o){if(!f.did.includes(o.today))f.did=[...f.did,o.today].slic
 function fdNext(f,today){for(let i=1;i<=7;i++){const k=add(today,i);if(f.days.includes(wday(k)))return{wd:wday(k),in:i}}return null}
 function fdPreview(f,today){const r=fdStart(JSON.parse(JSON.stringify(f)),today);
  return{...r,todayPlanned:f.days.includes(wday(today)),done:f.did.includes(today),next:fdNext(f,today)}}
-g.Logic={sPlanned,wday,P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
+// ---- voice clips
+// ids of the scuba clips (the freedive clips are the FC list in index.html); all of them are stored on the phone
+const CLIPS_SC=[...Array.from({length:7},(_,i)=>'intro_'+i),'warmup','ready','n3','n2','n1','target','praise_1','praise_2','praise_3',...Array.from({length:20},(_,i)=>'min_'+(i+1)),'end'];
+// seconds into each praise clip where the spoken breath cue starts: praise_1 "Breathe in", praise_2 "Quiet breath in",
+// praise_3 "Slow, soft breath out" (NL: "Adem in", "Rustig in", "Langzaam en zacht uit").
+// Measured on the clips of 16 Dec 2026 (pauses between phrases, ffmpeg silencedetect). Measure again if a clip is regenerated.
+const CUE={en_f:{praise_1:2.74,praise_2:3.44,praise_3:2.09},en_m:{praise_1:2.42,praise_2:3.03,praise_3:1.89},nl_f:{praise_1:2.67,praise_2:2.83,praise_3:1.98},nl_m:{praise_1:2.10,praise_2:2.45,praise_3:1.77}};
+// when (seconds after the first breath) to start a praise clip so its cue lands on the start of an in-breath (out=false) or out-breath (out=true).
+// after = earliest allowed start, dur = clip length, end = end of the last breath. Falls back to "after" when there is no room before the end.
+function cueStart(pl,off,out,after,dur,end,lead=.15){for(const b of pl){const s=b.t+(out?b.i:0)-off-lead;if(s>=after)return s+dur<=end+.3?s:after}return after}
+g.Logic={CLIPS_SC,CUE,cueStart,sPlanned,wday,P,L,lvl,dk,add,newState,ev,gaps,record,extend,plan,pbAccept,setLevel,co2Rest,fdNew,fdStart,fdApply,fdFinish,fdPreview,o2Hold,fdFix,fdWeeks,pbDue,fdLocked};
 if(typeof module!=='undefined')module.exports=g.Logic;
 })(typeof window!=='undefined'?window:globalThis);

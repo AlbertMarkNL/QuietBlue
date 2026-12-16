@@ -52,4 +52,16 @@ chk('no PB, nothing due',L.pbDue([],'2026-02-12'),0);
 let f=L.fdNew();f.td={d:'2026-03-02',t:'co2'};chk('CO2 done today locks O2',L.fdLocked(f,'2026-03-02'),'o2');
 f.td={d:'2026-03-02',t:'o2'};chk('O2 done today locks CO2',L.fdLocked(f,'2026-03-02'),'co2');
 chk('lock ends the next day',L.fdLocked(f,'2026-03-03'),null);chk('no table today, no lock',L.fdLocked(L.fdNew(),'2026-03-02'),null)}
+{const chk=(n,a,b)=>{const ok=JSON.stringify(a)==JSON.stringify(b);if(!ok)bad++;console.log(ok?'ok':'FAIL',n,JSON.stringify(a))};
+const fs=require('fs'),html=fs.readFileSync(__dirname+'/index.html','utf8'),csv=fs.readFileSync(__dirname+'/clips.csv','utf8').trim().split(/\r?\n/).slice(1).map(l=>l.split(',')[0]);
+const FC=JSON.parse(html.match(/const FC=(\{.*?\});/)[1]);
+chk('every clip the app preloads exists in clips.csv',[...L.CLIPS_SC,...Object.keys(FC)].filter(id=>!csv.includes(id)),[]);
+chk('every clip in clips.csv is preloaded',csv.filter(id=>![...L.CLIPS_SC,...Object.keys(FC)].includes(id)),[]);
+chk('cue offsets for 4 voices x 3 praise clips',['en_f','en_m','nl_f','nl_m'].every(v=>['praise_1','praise_2','praise_3'].every(c=>L.CUE[v]&&L.CUE[v][c]>0&&L.CUE[v][c]<5)),true);
+const pl=L.plan(2,0);   // 2/4 pace: in-breaths at 0,6,12..., out-breaths at 2,8,14...
+const a=L.cueStart(pl,2.74,false,30.3,5.1,120),b=L.cueStart(pl,2.09,true,30.3,5.1,120);
+chk('in cue lands on an in-breath start (minus the .15 lead)',[Math.round((a+2.74+.15)*100)%600,a>=30.3],[0,true]);
+chk('out cue lands on an out-breath start',[Math.round((b+2.09+.15-2)*100)%600,b>=30.3],[0,true]);
+chk('no room before the end: falls back to the earliest start',L.cueStart(pl,2.74,false,115,5.1,118),115);
+const cp=JSON.stringify(html).includes('ci=()=>localStorage.getItem(\'btci\')!=\'0\'');chk('check-in defaults to on',cp,true)}
 process.exit(bad)
